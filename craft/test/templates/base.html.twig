@@ -1,73 +1,173 @@
-<html>
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
   <head>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet" />
-    <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title|default('Filmstagram') }}</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
     <link href="assets/css/style.css" rel="stylesheet" />
-    <title>
-      {{title}}
-    </title>
   </head>
-  <body class="d-flex flex-column min-vh-100" data-bs-theme="dark">
+  <body class="d-flex flex-column min-vh-100 bg-body text-body">
 
-        <header class="navbar navbar-expand-lg navbar-dark bg-body-transparent position-absolute px-5 top-0 start-0 w-100 z-3">
-       <!-- <header class="navbar navbar-expand-lg navbar-dark mx-5 border-bottom">-->
+    <!-- Sticky Header with custom Glassmorphism -->
+    <header class="navbar navbar-expand-lg sticky-top custom_glass-header border-bottom border-body-subtle px-3 px-lg-5">
       <div class="container-fluid">
+        <a class="navbar-brand fw-bold text-uppercase tracking-wider fs-4 d-flex align-items-center gap-2" href="/home">
+          <i class="bi bi-film text-danger"></i> Filmstagram
+        </a>
 
-
-        <a class="navbar-brand d-lg-none" href="/home">Filmstagram</a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+        <button
+          class="navbar-toggler border-0 shadow-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
           <span class="navbar-toggler-icon"></span>
         </button>
 
-
-        <div class="collapse navbar-collapse w-100 justify-content-evenly align-items-center" id="navbarNavAltMarkup">
-
-          <div class="d-lg-flex align-items-center">
-
-
-            <a class="navbar-brand d-none d-lg-block me-4" href="/home">Filmstagram</a>
-
-            <div class="navbar-nav">
-              <a class="nav-link active" aria-current="page" href="#">Profile</a>
+        <div class="collapse navbar-collapse mt-3 mt-lg-0" id="navbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="/home">Home</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="/movies">Movies</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="#">Watchlist</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="/social">Explore</a>
+            </li>
+          </ul>
+
+          <form class="d-flex gap-2" role="search">
+            <div class="input-group">
+              <span class="input-group-text bg-body-tertiary border-secondary-subtle">
+                <i class="bi bi-search"></i>
+              </span>
+              <input
+                class="form-control bg-body-tertiary border-secondary-subtle"
+                type="search"
+                placeholder="Search movies, lists..."
+                aria-label="Search"
+              />
             </div>
-
-          </div>
-
-          <form class="d-flex my-0" role="search">
-            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-            <button class="btn btn-outline-success" type="submit">Search</button>
+            <button class="btn btn-outline-danger px-3" type="submit">Search</button>
           </form>
-
         </div>
       </div>
     </header>
 
-    <main>
+    <main class="flex-grow-1">
       {% block content %}
-
       {% endblock %}
     </main>
-    <footer class="mt-5 py-5 border-top border-secondary-subtle">
+
+    <footer class="mt-auto py-4 border-top border-secondary-subtle bg-body-tertiary">
       <div class="container text-center">
-
-        <!-- Button für Impressum & Haftungsausschluss -->
-        <a href="#" class="btn btn-outline-secondary rounded-pill px-4 py-2 text-uppercase fw-medium small">
-          Impressum & Haftungsausschluss
-        </a>
-
-        <!-- Optional: Ein kleines Copyright darunter -->
-        <div class="text-muted mt-3 small">
-          &copy; 2026 Filmkritik-Styleguide. All rights reserved.
+        <div class="mb-3">
+          <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill px-4 text-uppercase fw-medium">
+            Impressum &amp; Haftungsausschluss
+          </a>
         </div>
-
+        <div class="text-secondary small">
+          &copy; 2026 Filmstagram. All rights reserved.
+        </div>
       </div>
     </footer>
+
+    <!-- Bootstrap Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Global Interactive Functionality Script -->
+    <script>
+      // 1. Toggle Watch / Watchlist Actions on Movie Focus Page
+      function toggleAction(action) {
+          if (action === 'review') {
+              const offElem = document.getElementById('review-off');
+              const onElem = document.getElementById('review-on');
+              if (offElem && onElem) {
+                  offElem.classList.toggle('d-none');
+                  onElem.classList.toggle('d-none');
+              }
+          } else if (action === 'watchlist') {
+              const offElem = document.getElementById('watchlist-off');
+              const onElem = document.getElementById('watchlist-on');
+              if (offElem && onElem) {
+                  offElem.classList.toggle('d-none');
+                  onElem.classList.toggle('d-none');
+              }
+          }
+      }
+
+      // 2. TikTok / Reel Style Like Toggle with Live Counter
+      function toggleTikTokLike(elementId) {
+          const iconElem = document.getElementById(elementId + '-icon');
+          const countElem = document.getElementById(elementId + '-count');
+          if (!iconElem || !countElem) return;
+
+          let currentCount = parseInt(countElem.textContent.trim()) || 0;
+          const isLiked = iconElem.textContent.trim() === '♥';
+
+          if (isLiked) {
+              iconElem.textContent = '♡';
+              iconElem.classList.remove('text-danger');
+              iconElem.classList.add('text-white');
+              countElem.textContent = Math.max(0, currentCount - 1);
+          } else {
+              iconElem.textContent = '♥';
+              iconElem.classList.remove('text-white');
+              iconElem.classList.add('text-danger');
+              countElem.textContent = currentCount + 1;
+          }
+      }
+
+      // 3. Interactive Star Rating Hover and Click Logic
+      document.addEventListener('DOMContentLoaded', () => {
+          const ratingContainer = document.getElementById('interactive-rating');
+          if (ratingContainer) {
+              const stars = ratingContainer.querySelectorAll('.star');
+              let selectedRating = 0;
+
+              stars.forEach((star, index) => {
+                  star.addEventListener('mouseenter', () => {
+                      highlightStars(index + 1);
+                  });
+
+                  star.addEventListener('mouseleave', () => {
+                      highlightStars(selectedRating);
+                  });
+
+                  star.addEventListener('click', () => {
+                      selectedRating = index + 1;
+                      highlightStars(selectedRating);
+                  });
+              });
+
+              function highlightStars(count) {
+                  stars.forEach((star, i) => {
+                      if (i < count) {
+                          star.classList.remove('text-secondary', 'opacity-50');
+                          star.classList.add('text-warning');
+                      } else {
+                          star.classList.remove('text-warning');
+                          star.classList.add('text-secondary', 'opacity-50');
+                      }
+                  });
+              }
+          }
+      });
+    </script>
   </body>
 </html>

@@ -1,245 +1,65 @@
 {% extends 'base.html.twig' %}
-{% block content %}
 
-<!-- Outer Scroll Container (Full Viewport, Handles Scrolling & Snapping) -->
+{% block content %}
 <div class="vh-100 overflow-y-scroll d-flex flex-column align-items-center custom_reel-scroll-container">
 
-    <!-- ================= VIDEO 1: Das Schweigen der Lämmer ================= -->
-    <div class="w-100 vh-100 d-flex justify-content-center align-items-center flex-shrink-0 custom_reel-slide">
-      <div class="w-100 h-100 position-relative bg-black rounded overflow-hidden custom_reel-card custom_cursor-pointer">
+    {% for post in posts %}
+        <!-- Slide element -->
+        <div class="w-100 vh-100 d-flex justify-content-center align-items-center flex-shrink-0 custom_reel-slide">
+          <div class="w-100 h-100 position-relative bg-black rounded-4 overflow-hidden custom_reel-card custom_cursor-pointer border border-secondary-subtle">
 
-        <video src="/assets/videos/src/clip1schweigenderlämmer_transcoded.webm" class="w-100 h-100 object-fit-cover custom_reel-video" loop playsinline></video>
+            <video src="/assets/videos/src/{{ post.post_video_file }}" class="w-100 h-100 object-fit-cover custom_reel-video" loop playsinline></video>
 
-        <!-- Play Overlay Icon -->
-        <div class="position-absolute top-50 start-50 translate-middle custom_play-icon pointer-events-none z-2 d-none">
-          <div class="bg-black bg-opacity-50 rounded-circle p-3 d-flex align-items-center justify-content-center custom_play-btn-circle">
-            <span class="text-white fs-1 lh-1">▶</span>
-          </div>
-        </div>
-
-        <div class="position-absolute bottom-0 start-0 w-100 h-50 z-1 pointer-events-none"></div>
-
-        <!-- Action Buttons -->
-        <div class="position-absolute end-0 bottom-0 mb-5 me-3 d-flex flex-column align-items-center z-2">
-          <div class="text-center mb-4 custom_cursor-pointer" onclick="toggleTikTokLike('like1')">
-            <div id="like1-icon" class="text-white fs-1 lh-1 custom_text-shadow">♡</div>
-            <div id="like1-count">1420</div>
-          </div>
-          <div class="text-center custom_cursor-pointer" data-bs-toggle="offcanvas" data-bs-target="#commentOffcanvas">
-            <div class="text-white fs-2 lh-1 custom_text-shadow">💬</div>
-            <div class="text-white small fw-medium mt-1">89</div>
-          </div>
-        </div>
-
-        <!-- Profile & Description -->
-        <div class="position-absolute start-0 bottom-0 mb-4 ms-3 pe-5 z-2">
-          <a href="/user/HannibalL" class="d-flex align-items-center mb-2 text-decoration-none custom_user-link">
-            <img src="profilbild.jpg" class="rounded-circle object-fit-cover me-2 border border-light border-opacity-25 custom_avatar" alt="Profile">
-            <div>
-              <h6 class="mb-0 text-white fw-bold">HannibalL</h6>
+            <!-- Play Overlay Icon -->
+            <div class="position-absolute top-50 start-50 translate-middle custom_play-icon custom_pointer-events-none z-2 d-none">
+              <div class="bg-dark bg-opacity-75 rounded-circle p-3 d-flex align-items-center justify-content-center custom_play-btn-circle backdrop-blur">
+                <span class="text-white fs-1 lh-1">▶</span>
+              </div>
             </div>
-          </a>
 
-          <p class="text-white mb-0">
-            Hallo Clarice... Haben die Lämmer aufgehört zu schreien? 🍷
-            <a href="/tag/schweigenderlaemmer" class="custom_tag">#schweigenderlaemmer</a>
-            <a href="/tag/hannibal" class="custom_tag">#hannibal</a>
-            <a href="/tag/thriller" class="custom_tag">#thriller</a>
-          </p>
-        </div>
+            <div class="position-absolute bottom-0 start-0 w-100 h-50 z-1 custom_pointer-events-none custom_bottom-gradient"></div>
 
-      </div>
-    </div>
-
-    <!-- ================= VIDEO 2: Traumschiff Surprise ================= -->
-    <div class="w-100 vh-100 d-flex justify-content-center align-items-center flex-shrink-0 custom_reel-slide">
-      <div class="w-100 h-100 position-relative bg-black rounded overflow-hidden custom_reel-card custom_cursor-pointer">
-
-        <video src="/assets/videos/src/clip2traumschiffsurprise_transcoded.webm" class="w-100 h-100 object-fit-cover custom_reel-video" loop playsinline ></video>
-
-        <!-- Play Overlay Icon -->
-        <div class="position-absolute top-50 start-50 translate-middle custom_play-icon pointer-events-none z-2 d-none">
-          <div class="bg-black bg-opacity-50 rounded-circle p-3 d-flex align-items-center justify-content-center custom_play-btn-circle">
-            <span class="text-white fs-1 lh-1">▶</span>
-          </div>
-        </div>
-
-        <div class="position-absolute bottom-0 start-0 w-100 h-50 z-1 pointer-events-none"></div>
-
-        <!-- Action Buttons -->
-        <div class="position-absolute end-0 bottom-0 mb-5 me-3 d-flex flex-column align-items-center z-2">
-          <div class="text-center mb-4 custom_cursor-pointer" onclick="toggleTikTokLike('like2')">
-            <div id="like2-icon" class="text-white fs-1 lh-1 custom_text-shadow">♡</div>
-            <div id="like2-count">3201</div>
-          </div>
-          <div class="text-center custom_cursor-pointer" data-bs-toggle="offcanvas" data-bs-target="#commentOffcanvas">
-            <div class="text-white fs-2 lh-1 custom_text-shadow">💬</div>
-            <div class="text-white small fw-medium mt-1">154</div>
-          </div>
-        </div>
-
-        <!-- Profile & Description -->
-        <div class="position-absolute start-0 bottom-0 mb-4 ms-3 pe-5 z-2">
-          <a href="/user/CaptainKork" class="d-flex align-items-center mb-2 text-decoration-none custom_user-link">
-            <img src="profilbild.jpg" class="rounded-circle object-fit-cover me-2 border border-light border-opacity-25 custom_avatar" alt="Profile">
-            <div>
-              <h6 class="mb-0 text-white fw-bold">CaptainKork</h6>
+            <!-- Action Buttons -->
+            <div class="position-absolute end-0 bottom-0 mb-5 me-3 d-flex flex-column align-items-center gap-3 z-2">
+              <div class="text-center custom_cursor-pointer" onclick="toggleTikTokLike('like{{ post.id }}')">
+                <div id="like{{ post.id }}-icon" class="text-white fs-1 lh-1 custom_text-shadow">♡</div>
+                <div id="like{{ post.id }}-count" class="text-white small fw-bold">{{ post.post_likes|default(0) }}</div>
+              </div>
+              <div class="text-center custom_cursor-pointer" data-bs-toggle="offcanvas" data-bs-target="#commentOffcanvas">
+                <div class="text-white fs-2 lh-1 custom_text-shadow">💬</div>
+                <div class="text-white small fw-bold mt-1">{{ post.post_comments|default(0) }}</div>
+              </div>
             </div>
-          </a>
 
-          <p class="text-white mb-0">
-            Unser Raumschiff hat eine Delle! 🚀✨
-            <a href="/tag/traumschiff" class="custom_tag">#traumschiff</a>
-            <a href="/tag/surprise" class="custom_tag">#surprise</a>
-            <a href="/tag/comedy" class="custom_tag">#comedy</a>
-          </p>
-        </div>
+            <!-- Profile & Description -->
+            <div class="position-absolute start-0 bottom-0 mb-4 ms-3 pe-5 z-2">
+              <a href="?route=social&user={{ post.username|url_encode }}" class="d-flex align-items-center mb-2 text-decoration-none custom_user-link">
+                <img src="/assets/img/{{ post.user_image|default('profilbild.jpg') }}" class="rounded-circle object-fit-cover me-2 border border-light border-opacity-25 custom_avatar" alt="{{ post.username }}">
+                <div>
+                  <h6 class="mb-0 text-white fw-bold">{{ post.username }}</h6>
+                </div>
+              </a>
 
-      </div>
-    </div>
-
-    <!-- ================= VIDEO 3: Matrix geht schief ================= -->
-    <div class="w-100 vh-100 d-flex justify-content-center align-items-center flex-shrink-0 custom_reel-slide">
-      <div class="w-100 h-100 position-relative bg-black rounded overflow-hidden custom_reel-card custom_cursor-pointer">
-
-        <video src="/assets/videos/src/clip3matrixgehtschief_transcoded.webm" class="w-100 h-100 object-fit-cover custom_reel-video" loop playsinline ></video>
-
-        <!-- Play Overlay Icon -->
-        <div class="position-absolute top-50 start-50 translate-middle custom_play-icon pointer-events-none z-2 d-none">
-          <div class="bg-black bg-opacity-50 rounded-circle p-3 d-flex align-items-center justify-content-center custom_play-btn-circle">
-            <span class="text-white fs-1 lh-1">▶</span>
-          </div>
-        </div>
-
-        <div class="position-absolute bottom-0 start-0 w-100 h-50 z-1 pointer-events-none"></div>
-
-        <!-- Action Buttons -->
-        <div class="position-absolute end-0 bottom-0 mb-5 me-3 d-flex flex-column align-items-center z-2">
-          <div class="text-center mb-4 custom_cursor-pointer" onclick="toggleTikTokLike('like3')">
-            <div id="like3-icon" class="text-white fs-1 lh-1 custom_text-shadow">♡</div>
-            <div id="like3-count">980</div>
-          </div>
-          <div class="text-center custom_cursor-pointer" data-bs-toggle="offcanvas" data-bs-target="#commentOffcanvas">
-            <div class="text-white fs-2 lh-1 custom_text-shadow">💬</div>
-            <div class="text-white small fw-medium mt-1">62</div>
-          </div>
-        </div>
-
-        <!-- Profile & Description -->
-        <div class="position-absolute start-0 bottom-0 mb-4 ms-3 pe-5 z-2">
-          <a href="/user/Neo_Official" class="d-flex align-items-center mb-2 text-decoration-none custom_user-link">
-            <img src="profilbild.jpg" class="rounded-circle object-fit-cover me-2 border border-light border-opacity-25 custom_avatar" alt="Profile">
-            <div>
-              <h6 class="mb-0 text-white fw-bold">Neo_Official</h6>
+              <p class="text-white mb-0 small">
+                {{ post.post_text }}
+                {% if post.tags %}
+                    {% set tagList = post.tags|split(',') %}
+                    {% for tag in tagList %}
+                        <a href="?route=social&tag={{ tag|trim|url_encode }}" class="custom_tag">#{{ tag|trim }}</a>
+                    {% endfor %}
+                {% endif %}
+              </p>
             </div>
-          </a>
 
-          <p class="text-white mb-0">
-            Wenn in der Matrix plötzlich alles schiefgeht... 🕶️💊
-            <a href="/tag/matrix" class="custom_tag">#matrix</a>
-            <a href="/tag/fail" class="custom_tag">#fail</a>
-            <a href="/tag/humor" class="custom_tag">#humor</a>
-          </p>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ================= VIDEO 4: Star Wars ================= -->
-    <div class="w-100 vh-100 d-flex justify-content-center align-items-center flex-shrink-0 custom_reel-slide">
-      <div class="w-100 h-100 position-relative bg-black rounded overflow-hidden custom_reel-card custom_cursor-pointer">
-
-        <video src="/assets/videos/src/clip4starwars_transcoded.webm" class="w-100 h-100 object-fit-cover custom_reel-video" loop playsinline ></video>
-
-        <!-- Play Overlay Icon -->
-        <div class="position-absolute top-50 start-50 translate-middle custom_play-icon pointer-events-none z-2 d-none">
-          <div class="bg-black bg-opacity-50 rounded-circle p-3 d-flex align-items-center justify-content-center custom_play-btn-circle">
-            <span class="text-white fs-1 lh-1">▶</span>
           </div>
         </div>
-
-        <div class="position-absolute bottom-0 start-0 w-100 h-50 z-1 pointer-events-none"></div>
-
-        <!-- Action Buttons -->
-        <div class="position-absolute end-0 bottom-0 mb-5 me-3 d-flex flex-column align-items-center z-2">
-          <div class="text-center mb-4 custom_cursor-pointer" onclick="toggleTikTokLike('like4')">
-            <div id="like4-icon" class="text-white fs-1 lh-1 custom_text-shadow">♡</div>
-            <div id="like4-count">2450</div>
-          </div>
-          <div class="text-center custom_cursor-pointer" data-bs-toggle="offcanvas" data-bs-target="#commentOffcanvas">
-            <div class="text-white fs-2 lh-1 custom_text-shadow">💬</div>
-            <div class="text-white small fw-medium mt-1">112</div>
-          </div>
+    {% else %}
+        <div class="w-100 vh-100 d-flex justify-content-center align-items-center text-white">
+            <p class="fs-4">No posts found.</p>
         </div>
+    {% endfor %}
 
-        <!-- Profile & Description -->
-        <div class="position-absolute start-0 bottom-0 mb-4 ms-3 pe-5 z-2">
-          <a href="/user/Michi1" class="d-flex align-items-center mb-2 text-decoration-none custom_user-link">
-            <img src="profilbild.jpg" class="rounded-circle object-fit-cover me-2 border border-light border-opacity-25 custom_avatar" alt="Profile">
-            <div>
-              <h6 class="mb-0 text-white fw-bold">Michi1</h6>
-            </div>
-          </a>
-
-          <p class="text-white mb-0">
-            Möge die Macht mit euch sein! ⚔️🌌
-            <a href="/tag/starwars" class="custom_tag">#starwars</a>
-            <a href="/tag/jedi" class="custom_tag">#jedi</a>
-            <a href="/tag/maytheforce" class="custom_tag">#maytheforce</a>
-          </p>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ================= VIDEO 5: The Dark Knight ================= -->
-    <div class="w-100 vh-100 d-flex justify-content-center align-items-center flex-shrink-0 custom_reel-slide">
-      <div class="w-100 h-100 position-relative bg-black rounded overflow-hidden custom_reel-card custom_cursor-pointer">
-
-        <video src="/assets/videos/src/clip5darkknight_transcoded.webm" class="w-100 h-100 object-fit-cover custom_reel-video" loop playsinline ></video>
-
-        <!-- Play Overlay Icon -->
-        <div class="position-absolute top-50 start-50 translate-middle custom_play-icon pointer-events-none z-2 d-none">
-          <div class="bg-black bg-opacity-50 rounded-circle p-3 d-flex align-items-center justify-content-center custom_play-btn-circle">
-            <span class="text-white fs-1 lh-1">▶</span>
-          </div>
-        </div>
-
-        <div class="position-absolute bottom-0 start-0 w-100 h-50 z-1 pointer-events-none"></div>
-
-        <!-- Action Buttons -->
-        <div class="position-absolute end-0 bottom-0 mb-5 me-3 d-flex flex-column align-items-center z-2">
-          <div class="text-center mb-4 custom_cursor-pointer" onclick="toggleTikTokLike('like5')">
-            <div id="like5-icon" class="text-white fs-1 lh-1 custom_text-shadow">♡</div>
-            <div id="like5-count">5120</div>
-          </div>
-          <div class="text-center custom_cursor-pointer" data-bs-toggle="offcanvas" data-bs-target="#commentOffcanvas">
-            <div class="text-white fs-2 lh-1 custom_text-shadow">💬</div>
-            <div class="text-white small fw-medium mt-1">304</div>
-          </div>
-        </div>
-
-        <!-- Profile & Description -->
-        <div class="position-absolute start-0 bottom-0 mb-4 ms-3 pe-5 z-2">
-          <a href="/user/TheJoker" class="d-flex align-items-center mb-2 text-decoration-none custom_user-link">
-            <img src="profilbild.jpg" class="rounded-circle object-fit-cover me-2 border border-light border-opacity-25 custom_avatar" alt="Profile">
-            <div>
-              <h6 class="mb-0 text-white fw-bold">TheJoker</h6>
-            </div>
-          </a>
-
-          <p class="text-white mb-0">
-            Why so serious? Gotham gehört heute Nacht uns! 🃏🦇
-            <a href="/tag/darkknight" class="custom_tag">#darkknight</a>
-            <a href="/tag/joker" class="custom_tag">#joker</a>
-            <a href="/tag/batman" class="custom_tag">#batman</a>
-          </p>
-        </div>
-
-      </div>
-    </div>
-
-</div> <!-- End Outer Scroll Container -->
+</div>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -252,20 +72,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!video) return;
 
-        // Sync Play/Pause Overlay Icon
-        video.addEventListener('play', () => {
-            if (playIcon) playIcon.classList.add('d-none');
-        });
+        video.addEventListener('play', () => playIcon?.classList.add('d-none'));
+        video.addEventListener('pause', () => playIcon?.classList.remove('d-none'));
 
-        video.addEventListener('pause', () => {
-            if (playIcon) playIcon.classList.remove('d-none');
-        });
-
-        // Toggle Play/Pause on click (ignores interactive buttons/links)
         slide.querySelector('.custom_reel-card').addEventListener('click', (e) => {
-            if (e.target.closest('a, button, [onclick], [data-bs-toggle]')) {
-                return;
-            }
+            if (e.target.closest('a, button, [onclick], [data-bs-toggle]')) return;
 
             if (video.paused) {
                 video.play().catch(() => {});
@@ -275,31 +86,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // IntersectionObserver to auto-play only visible video on scroll
-    const observerOptions = {
-        root: scrollContainer,
-        threshold: 0.6
-    };
-
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             const video = entry.target.querySelector('video');
             if (!video) return;
 
             if (entry.isIntersecting) {
-                const playPromise = video.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch(() => {});
-                }
+                video.play().catch(() => {});
             } else {
                 video.pause();
                 video.currentTime = 0;
             }
         });
-    }, observerOptions);
+    }, { root: scrollContainer, threshold: 0.6 });
 
     slides.forEach(slide => observer.observe(slide));
 });
 </script>
-
 {% endblock %}

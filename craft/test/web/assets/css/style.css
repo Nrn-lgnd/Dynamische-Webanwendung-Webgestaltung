@@ -1,70 +1,62 @@
-.custom_hero-gradient {
-    -webkit-mask-image:
-    /* Top and Bottom Fade */
-    linear-gradient(to bottom,
-                    rgba(0, 0, 0, 0.8) 0%,   /* TOP: Change 0.8 to adjust top softness (1 = solid, 0 = transparent) */
-                    rgba(0, 0, 0, 1) 20%,    /* Top inner boundary where it reaches 100% visibility */
-                    rgba(0, 0, 0, 1) 75%,    /* Bottom inner boundary before fading out */
-                    rgba(0, 0, 0, 0) 100%    /* BOTTOM: Fades out completely to 0 */
-    ),
-    /* Left and Right Fade */
-    linear-gradient(to right,
-                    rgba(0, 0, 0, 0) 0%,     /* LEFT: Fades out completely to 0 */
-                    rgba(0, 0, 0, 1) 15%,    /* Left inner boundary */
-                    rgba(0, 0, 0, 1) 85%,    /* Right inner boundary */
-                    rgba(0, 0, 0, 0) 100%    /* RIGHT: Fades out completely to 0 */
-    );
-
-    mask-image:
-    linear-gradient(to bottom,
-                    rgba(0, 0, 0, 0.8) 0%,
-                    rgba(0, 0, 0, 1) 20%,
-                    rgba(0, 0, 0, 1) 75%,
-                    rgba(0, 0, 0, 0) 100%
-    ),
-    linear-gradient(to right,
-                    rgba(0, 0, 0, 0) 0%,
-                    rgba(0, 0, 0, 1) 15%,
-                    rgba(0, 0, 0, 1) 85%,
-                    rgba(0, 0, 0, 0) 100%
-    );
-
-    /* Multiplies both gradients so an area is only visible if BOTH masks allow it */
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
+/* Glassmorphism Header */
+.custom_glass-header {
+    background-color: rgba(33, 37, 41, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
+/* Masked Gradient Hero Image Effect */
+.custom_hero-gradient {
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
+}
+
+.custom_hero-overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Micro-interaction Card Hover */
 .custom_card-hover {
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .custom_card-hover:hover {
     transform: translateY(-4px);
-    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.25) !important;
 }
 
-/* Core Layouts & Typography */
+/* Aspect Ratios & Typo Customizations */
 .custom_poster-aspect {
     aspect-ratio: 2/3;
 }
 
 .custom_serif-font {
-    font-family: Georgia, serif;
+    font-family: Georgia, 'Times New Roman', serif;
 }
 
 .custom_cursor-pointer {
     cursor: pointer;
 }
 
+/* Custom Avatars */
 .custom_avatar {
     width: 42px;
     height: 42px;
 }
 
-/* Social Reel / Feed (Scroll Snapping & Overlay Shadows) */
+.custom_avatar-xs {
+    width: 24px;
+    height: 24px;
+}
+
+/* Social Reel & Reel Container Utilities */
 .custom_reel-scroll-container {
     scroll-snap-type: y mandatory;
     scrollbar-width: none;
+}
+
+.custom_reel-scroll-container::-webkit-scrollbar {
+    display: none;
 }
 
 .custom_reel-slide {
@@ -73,31 +65,35 @@
 }
 
 .custom_reel-card {
-    max-width: 550px;
-    max-height: 1000px;
+    max-width: 500px;
+    max-height: 900px;
 }
 
-.custom_text-shadow {
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
-}
-
-/* Play Button Overlay Sizing */
 .custom_play-btn-circle {
     width: 70px;
     height: 70px;
 }
 
-/* Interactive Link & Tag Styles */
+.custom_text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.custom_bottom-gradient {
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+}
+
+.custom_pointer-events-none {
+    pointer-events: none;
+}
+
+/* Tag Utilities */
 .custom_tag {
-    color: #ffffff;
+    color: var(--bs-danger);
     font-weight: 600;
     text-decoration: none;
-    opacity: 0.9;
-    transition: opacity 0.2s ease;
 }
 
 .custom_tag:hover {
-    opacity: 1;
     text-decoration: underline !important;
 }
 
@@ -105,6 +101,12 @@
     opacity: 0.85;
 }
 
-.pointer-events-none {
-    pointer-events: none;
+/* Horizontal Scroll Bar Hiding */
+.custom_horizontal-scroll::-webkit-scrollbar {
+    height: 6px;
+}
+
+.custom_horizontal-scroll::-webkit-scrollbar-thumb {
+    background: var(--bs-border-color);
+    border-radius: 3px;
 }
