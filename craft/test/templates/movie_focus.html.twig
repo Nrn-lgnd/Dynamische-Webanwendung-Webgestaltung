@@ -1,0 +1,227 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+
+<!-- ================= 1. MOVIE DETAIL SECTION ================= -->
+<div class="container mb-5">
+  {% if movie is defined and movie is not empty %}
+
+    <!-- BANNER (Top) -->
+    {% if movie.banner_filename is defined and movie.banner_filename %}
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="ratio ratio-21x9">
+            <img src="assets/images/{{ movie.banner_filename }}" class="w-100 rounded shadow-sm object-fit-cover" alt="{{ movie.title }} Banner">
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="ratio ratio-21x9">
+            <img src="/assets/img/posters/{{ movie.image_filename }}" class="object-fit-cover custom_hero-gradient" alt="{{ movie.title }} Banner">
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="row g-4">
+
+      <!-- LEFT COLUMN: Poster & Rating -->
+      <div class="col-md-3 col-lg-2 d-none d-md-block">
+        <img src="/assets/img/posters/{{ movie.image_filename }}" class="img-fluid rounded border border-secondary-subtle shadow-sm w-100 mb-2" alt="{{ movie.title }} Poster">
+
+        {% if movie.rating is defined and movie.rating is not null %}
+          <div class="text-center mt-2">
+            <div class="text-muted mb-1 text-uppercase small fw-semibold">Average Rating</div>
+            <div class="text-warning fs-5">
+              {% set star_rating = (movie.rating / 2)|round(0, 'floor') %}
+              {% for i in 1..5 %}
+                {% if i <= star_rating %}
+                  ★
+                {% else %}
+                  <span class="text-black-50">★</span>
+                {% endif %}
+              {% endfor %}
+            </div>
+            <div class="text-muted small mt-1">{{ (movie.rating / 2)|number_format(1) }}/5</div>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- MIDDLE COLUMN: Movie Info -->
+      <div class="col-12 col-md-5 col-lg-7">
+
+        <!-- MOBILE HEADER -->
+        <div class="d-flex justify-content-between align-items-start d-md-none border-bottom border-secondary-subtle pb-3 mb-3">
+          <div class="pe-3">
+            <h2 class="mb-1 fw-bold custom_serif-font">
+              {{ movie.title }}
+              {% if movie.release_year %}
+                <span class="text-muted fw-normal fs-4">{{ movie.release_year }}</span>
+              {% endif %}
+            </h2>
+            {% if movie.original_title is defined and movie.original_title != movie.title %}
+              <p class="text-muted small mb-1">
+                <em>Original Title: {{ movie.original_title }}</em>
+              </p>
+            {% endif %}
+
+            {% if movie.rating is defined and movie.rating is not null %}
+              <div class="text-warning fs-5">
+                {% set star_rating = (movie.rating / 2)|round(0, 'floor') %}
+                {% for i in 1..5 %}
+                  {% if i <= star_rating %}
+                    ★
+                  {% else %}
+                    <span class="text-black-50">★</span>
+                  {% endif %}
+                {% endfor %}
+                <span class="text-muted small ms-1">{{ (movie.rating / 2)|number_format(1) }}/5</span>
+              </div>
+            {% endif %}
+          </div>
+          <img src="assets/images/{{ movie.image_filename }}" class="rounded border border-secondary-subtle shadow-sm flex-shrink-0 w-25 object-fit-cover custom_poster-aspect" alt="{{ movie.title }} Poster Mobile">
+        </div>
+
+        <!-- DESKTOP HEADER -->
+        <div class="border-bottom border-secondary-subtle pb-3 mb-3 d-none d-md-block">
+          <h2 class="mb-1 fw-bold custom_serif-font">
+            {{ movie.title }}
+            {% if movie.release_year %}
+              <span class="text-muted fw-normal fs-4">{{ movie.release_year }}</span>
+            {% endif %}
+          </h2>
+          {% if movie.original_title is defined and movie.original_title != movie.title %}
+            <p class="text-muted small mb-0">
+              <em>Original Title: {{ movie.original_title }}</em>
+            </p>
+          {% endif %}
+        </div>
+
+        <!-- Genres Tagline -->
+        {% if movie.genres is defined and movie.genres is not empty %}
+          <h6 class="text-uppercase text-muted mb-3 small fw-semibold">
+            {{ movie.genres|join(' • ') }}
+          </h6>
+        {% endif %}
+
+        <!-- Synopsis / Description -->
+        <div class="custom_serif-font fs-6 lh-base">
+          <p>{{ movie.description != "No description available." ? movie.description : "No description available for this film." }}</p>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Action Panel -->
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="card border-secondary-subtle shadow-sm">
+          <div class="card-body border-bottom border-secondary-subtle d-flex justify-content-around text-center py-2 user-select-none">
+            <div class="w-50 custom_cursor-pointer" onclick="toggleAction('review')">
+              <div id="review-off" class="text-muted mt-2 opacity-50">
+                <div class="fs-2 lh-1">👁</div>
+                <div class="small mt-1">Watch</div>
+              </div>
+              <div id="review-on" class="d-none mt-2 text-warning">
+                <div class="fs-2 lh-1">👁</div>
+                <div class="small mt-1">Watched</div>
+              </div>
+            </div>
+
+            <div class="w-50 custom_cursor-pointer" onclick="toggleAction('watchlist')">
+              <div id="watchlist-off" class="text-muted mt-2 opacity-50">
+                <div class="fs-3 lh-1">⏱</div>
+                <div class="small mt-1">Watchlist</div>
+              </div>
+              <div id="watchlist-on" class="d-none mt-2 text-primary">
+                <div class="fs-3 lh-1">⏱</div>
+                <div class="small lh-sm mt-1">On your<br>watchlist</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body border-bottom border-secondary-subtle text-center py-3">
+            <div class="text-muted mb-1 small">Rate</div>
+            <div id="interactive-rating" class="d-inline-flex justify-content-center fs-1 custom_cursor-pointer">
+              <span class="star text-black-50" data-value="1">★</span>
+              <span class="star text-black-50" data-value="2">★</span>
+              <span class="star text-black-50" data-value="3">★</span>
+              <span class="star text-black-50" data-value="4">★</span>
+              <span class="star text-black-50" data-value="5">★</span>
+            </div>
+          </div>
+
+          <div class="list-group list-group-flush text-center small">
+            <a href="#" class="list-group-item list-group-item-action py-3 text-muted">Review or log...</a>
+            <a href="#" class="list-group-item list-group-item-action py-3 text-muted">Add to lists...</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  {% else %}
+    <div class="alert alert-warning text-center">Movie not found.</div>
+  {% endif %}
+</div>
+
+<!-- ================= 2. REVIEWS SECTION ================= -->
+<div class="container mb-5">
+  <article class="border-top border-bottom p-3">
+    <p class="fw-bold mb-1">OMG BEST FILM EVER!!!</p>
+    <p class="text-muted mb-0">Omg this movie changed my life. i want to kill myself now, and im happy about that. 10/10</p>
+  </article>
+</div>
+
+<!-- ================= 3. REELS FEED (At the End of the Page) ================= -->
+<div class="container mb-5">
+  <h4 class="fw-bold mb-3">Reels Feed</h4>
+  <div class="vh-100 overflow-y-scroll d-flex flex-column align-items-center rounded custom_reel-scroll-container">
+
+      <div class="w-100 vh-100 d-flex justify-content-center align-items-center flex-shrink-0 custom_reel-slide">
+
+        <!-- Reel Card Container -->
+        <div class="w-100 h-100 position-relative bg-black rounded overflow-hidden custom_reel-card">
+
+          <!-- Video Element -->
+          <video src="/webanwendung/starwarsvid.mp4" class="w-100 h-100 object-fit-cover" autoplay loop playsinline></video>
+
+          <!-- Gradient Overlay -->
+          <div class="position-absolute bottom-0 start-0 w-100 h-50 z-1"></div>
+
+          <!-- Action Buttons (Right) -->
+          <div class="position-absolute end-0 bottom-0 mb-5 me-3 d-flex flex-column align-items-center z-2">
+
+            <!-- Like Button -->
+            <div class="text-center mb-4 custom_cursor-pointer" onclick="toggleTikTokLike('like{{ loop.index }}')">
+              <div id="like{{ loop.index }}-icon" class="text-white fs-1 lh-1 custom_text-shadow">♡</div>
+              <div id="like{{ loop.index }}-count" class="text-white small">805</div>
+            </div>
+
+            <!-- Comment Button -->
+            <div class="text-center custom_cursor-pointer" data-bs-toggle="offcanvas" data-bs-target="#commentOffcanvas">
+              <div class="text-white fs-2 lh-1 custom_text-shadow">💬</div>
+              <div class="text-white small fw-medium mt-1">41</div>
+            </div>
+
+          </div>
+
+          <!-- Profile & Description (Left) -->
+          <div class="position-absolute start-0 bottom-0 mb-4 ms-3 pe-5 z-2">
+            <div class="d-flex align-items-center mb-2">
+              <img src="profilbild.jpg" class="rounded-circle object-fit-cover me-2 border border-light border-opacity-25 custom_avatar" alt="Profile">
+              <div>
+                <h6 class="mb-0 text-white fw-bold">Michi1</h6>
+              </div>
+            </div>
+
+            <p class="text-white mb-0">
+              Star wars ist so toll woww ich liebe starwars.
+            </p>
+          </div>
+
+        </div>
+      </div>
+  </div>
+</div>
+
+{% endblock %}

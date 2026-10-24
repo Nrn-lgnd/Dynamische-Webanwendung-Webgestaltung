@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+{% block content %}
+
+<!-- carousel -->
+
+<div class="container mb-5">
+
+  <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+    <div class="carousel-inner rounded">
+    {% for i in 21..24 %}
+      <div class="carousel-item {{ loop.first ? 'active' : '' }}">
+        <div class="ratio ratio-21x9">
+          <img src="/assets/img/posters/{{ movies[i].image_filename}}" class="object-fit-cover custom_hero-gradient" alt="Film 1">
+        </div>
+
+        <div class="carousel-caption d-none d-md-block text-start start-0 ms-4">
+          <div class="bg-dark bg-opacity-50 rounded p-3 d-inline-block">
+            <h3 class="mb-1 text-white">{{movies[i].title}}</h3>
+          </div>
+        </div>
+      </div>
+
+    {% endfor %}
+
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>
+
+<div class="container mt-5 px-5 pt-5">
+<!--       <h1 class="heading-1">Movies</h1> -->
+  <div class="row row-cols-2 row-cols-md-4 row-cols-xl-5 g-3">
+  {% for movie in movies %}
+
+    <div class="col custom_card-hover">
+      <a href=/movies/{{ loop.index0 }}>
+        <img src="/assets/img/posters/{{movie.image_filename}}" class="img-fluid rounded border border-secondary-subtle shadow-sm w-100 object-fit-cover" alt="{{movie.title}}" style="aspect-ratio: 2/3;">
+      </a>
+      <p>{{movie.title}}</p>
+    </div>
+
+      {% endfor %}
+
+</div>
+</div>
+
+
+{% endblock %}

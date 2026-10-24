@@ -1,0 +1,182 @@
+{% extends 'base.html.twig' %}
+{% block title %}
+  Home Test
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+  <div class="ratio ratio-21x9">
+    <img src="/assets/img/morbius.jpg" class="object-fit-cover custom_hero-gradient" alt="Film 1">
+  </div>
+
+  <div class="text-center pt-5">
+    <h1 class="display-5 fw-bold">Dive right in!</h1>
+    <div class="col-lg-6 mx-auto">
+      <p class="lead mb-4">Explore the wide spectrum of opinianated film fans. Share your personal opinion via Short Videos and interact with real films fans. </br> No Critics just enjoyers!</p>
+      <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+        <a href="/test">
+          <button type="button" class="btn btn-primary btn-lg px-4 gap-3">Find your Film-DNA</button>
+        </a>
+        <a href="/social">
+          <button type="button" class="btn btn-outline-secondary btn-lg px-4">Explore the Feed</button>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--<div class="container mt-5">
+  <div class="container text-center mt-5">
+    <h1 class="heading-1">
+      Explore Video Reviews!
+    </h1>
+    <p class="heading-3"> THis Page is the most awesome fil rating page ever, its so amazing, woooah!!</p>
+  </div>
+</div>-->
+
+
+ <div class="container p-4">
+
+<div class="container my-5" style="max-width: 50vw;">
+  <!-- 3 Columns Grid with spacing gap -->
+  <div class="row row-cols-3 g-3">
+
+    <!-- Row 1 -->
+    <div class="col">
+      <a href="#" class="btn border  w-100 h-100 py-4 d-flex flex-column align-items-center justify-content-center text-decoration-none shadow-sm">
+        <i class="bi bi-speedometer2 fs-3 mb-1"></i>
+        <span class="fw-medium">Dashboard</span>
+      </a>
+    </div>
+
+    <div class="col">
+      <a href="#" class="btn border  w-100 h-100 py-4 d-flex flex-column align-items-center justify-content-center text-decoration-none shadow-sm">
+        <i class="bi bi-bar-chart-line fs-3 mb-1"></i>
+        <span class="fw-medium">Analytics</span>
+      </a>
+    </div>
+
+    <div class="col">
+      <a href="#" class="btn border  w-100 h-100 py-4 d-flex flex-column align-items-center justify-content-center text-decoration-none shadow-sm">
+        <i class="bi bi-person fs-3 mb-1"></i>
+        <span class="fw-medium">Profile</span>
+      </a>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="col">
+      <a href="#" class="btn border  w-100 h-100 py-4 d-flex flex-column align-items-center justify-content-center text-decoration-none shadow-sm">
+        <i class="bi bi-envelope fs-3 mb-1"></i>
+        <span class="fw-medium">Messages</span>
+      </a>
+    </div>
+
+    <div class="col">
+      <a href="#" class="btn border  w-100 h-100 py-4 d-flex flex-column align-items-center justify-content-center text-decoration-none shadow-sm">
+        <i class="bi bi-gear fs-3 mb-1"></i>
+        <span class="fw-medium">Settings</span>
+      </a>
+    </div>
+
+    <div class="col">
+      <a href="#" class="btn border  w-100 h-100 py-4 d-flex flex-column align-items-center justify-content-center text-decoration-none shadow-sm">
+        <i class="bi bi-question-circle fs-3 mb-1"></i>
+        <span class="fw-medium">Help</span>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+  <!-- Header: New From Friends -->
+  <!-- Standard border-bottom ist im Light Mode ein dezentes Hellgrau -->
+<div class="container px-5">
+  <div class="d-flex justify-content-between align-items-end border-bottom pb-2 mb-3">
+    <h6 class="text-uppercase mb-0 " style="letter-spacing: 1px; font-size: 0.85rem;">Reviews From Friends</h6>
+    <a href="#" class="text-decoration-none text-muted text-uppercase" style="font-size: 0.75rem;">
+       All Activity
+    </a>
+  </div>
+
+  <!-- Grid für die Film-Poster -->
+<div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-3 d-flex flex-row flex-nowrap overflow-x-auto mb-5">
+
+    <!-- Karte 1 -->
+    {% for i in 21..34 %}
+    <div class="col">
+      <div class="custom_card-hover card bg-transparent border-0 flex-shrink-0">
+        <!-- Leichter, heller Rahmen um das Bild -->
+        <div class="position-relative rounded overflow-hidden border border-secondary-subtle">
+          <a href="/movies/{{movies[i].id}}">
+            <img src="assets/img/posters/{{ movies[i].image_filename }}" class="card-img-top object-fit-cover" alt="The Firm" style="aspect-ratio: 2/3;">
+          </a>
+
+          <!-- Helle Nutzer-Leiste: bg-white mit 75% Deckkraft -->
+          <div class="position-absolute bottom-0 start-0 w-100 p-2 d-flex align-items-center bg-white bg-opacity-75">
+            <div class="rounded-circle bg-secondary me-2" style="width: 20px; height: 20px;"></div>
+            <!-- Text ist jetzt dunkel -->
+            <span class=" text-truncate fw-medium fs-6">Peter Harz</span>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-2 px-1">
+          <div style="color: #f1870d; font-size: 0.9rem;">
+            ★★★★<span class="text-black-50">★</span>
+          </div>
+          <span class="text-muted" style="font-size: 0.75rem;">Sep 24</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+</div>
+
+  <!-- Header: New From Friends -->
+  <!-- Standard border-bottom ist im Light Mode ein dezentes Hellgrau -->
+  <div class="d-flex justify-content-between align-items-end border-bottom pb-2 mb-3">
+    <h6 class="text-uppercase mb-0 " style="letter-spacing: 1px; font-size: 0.85rem;">Top 10 of the week</h6>
+    <a href="#" class="text-decoration-none text-muted text-uppercase" style="font-size: 0.75rem;">
+       All Activity
+    </a>
+  </div>
+
+  <!-- Grid für die Film-Poster -->
+  <div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-3 d-flex flex-row flex-nowrap overflow-x-auto">
+
+    <!-- Karte 1 -->
+    {% for i in 0..10 %}
+    <div class="col">
+      <div class="custom_card-hover card bg-transparent border-0 flex-shrink-0">
+        <!-- Leichter, heller Rahmen um das Bild -->
+        <div class="position-relative rounded overflow-hidden border border-secondary-subtle">
+        <a href="/movies/{{movies[i].id}}">
+          <img src="assets/img/posters/{{ movies[i].image_filename }}" class="card-img-top object-fit-cover" alt="The Firm" style="aspect-ratio: 2/3;">
+        </a>
+          <!-- Helle Nutzer-Leiste: bg-white mit 75% Deckkraft -->
+          <div class="position-absolute bottom-0 start-0 w-100 p-2 d-flex align-items-center bg-white bg-opacity-75">
+            <div class="rounded-circle bg-secondary me-2" style="width: 20px; height: 20px;"></div>
+            <!-- Text ist jetzt dunkel -->
+            <span class=" text-truncate fw-medium fs-6">Peter Harz</span>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-2 px-1">
+          <div style="color: #f1870d; font-size: 0.9rem;">
+            ★★★★<span class="text-black-50">★</span>
+          </div>
+          <span class="text-muted" style="font-size: 0.75rem;">Sep 24</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+
+
+
+
+{% endblock %}

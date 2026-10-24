@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Filmstagram Styleguide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+  </head>
+  <body data-bs-theme="dark" data-bs-spy="scroll" data-bs-target="#sg-nav" data-bs-offset="80" tabindex="0">
+
+    <!-- ================= KOPFBEREICH ================= -->
+    <header class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top z-3">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold" href="#top"><i class="bi bi-film me-2"></i>Filmstagram <span class="text-body-secondary fw-normal">Styleguide</span></a>
+        <span class="badge text-bg-secondary rounded-pill">Bootstrap 5.3.3 + style.css</span>
+      </div>
+    </header>
+
+    <div class="container-fluid" id="top">
+      <div class="row">
+
+        <!-- ================= SEITENNAVIGATION ================= -->
+        <aside class="col-lg-2 d-none d-lg-block border-end">
+          <nav id="sg-nav" class="sticky-top pt-5 mt-4">
+            <h6 class="text-uppercase text-body-secondary small fw-bold px-3 mb-2">Grundlagen</h6>
+            <div class="nav nav-pills flex-column small mb-4">
+              <a class="nav-link" href="#farben">Farben</a>
+              <a class="nav-link" href="#typografie">Typografie</a>
+              <a class="nav-link" href="#icons">Icons &amp; Symbole</a>
+              <a class="nav-link" href="#custom">Custom-Klassen</a>
+            </div>
+            <h6 class="text-uppercase text-body-secondary small fw-bold px-3 mb-2">Komponenten</h6>
+            <div class="nav nav-pills flex-column small">
+              <a class="nav-link" href="#navbar">Navbar</a>
+              <a class="nav-link" href="#buttons">Buttons</a>
+              <a class="nav-link" href="#formulare">Formulare</a>
+              <a class="nav-link" href="#hero">Hero</a>
+              <a class="nav-link" href="#carousel">Carousel</a>
+              <a class="nav-link" href="#karten">Poster-Karten</a>
+              <a class="nav-link" href="#section-header">Section-Header</a>
+              <a class="nav-link" href="#film-detail">Film-Detail</a>
+              <a class="nav-link" href="#aktionspanel">Aktions-Panel</a>
+              <a class="nav-link" href="#review">Review &amp; Alert</a>
+              <a class="nav-link" href="#reel">Reel-Karte</a>
+              <a class="nav-link" href="#footer">Footer</a>
+            </div>
+          </nav>
+        </aside>
+
+        <!-- ================= INHALT ================= -->
+        <main class="col-lg-10 px-4 px-lg-5 py-5">
+
+          <div class="mb-5">
+            <h1 class="display-5 fw-bold">Styleguide</h1>
+            <p class="lead text-body-secondary col-lg-8">Alle UI-Elemente der Webanwendung auf einen Blick &ndash; zusammengestellt aus den vorhandenen Twig-Templates. Gestaltet ausschließlich mit Bootstrap-Klassen und den <code>custom_</code>-Klassen aus <code>assets/css/style.css</code>. Standard-Theme: <code>data-bs-theme="dark"</code>.</p>
+          </div>
+
+          <!-- ================= FARBEN ================= -->
+          <section id="farben" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Farben</h2>
+
+            <h3 class="h6 text-uppercase text-body-secondary fw-bold mb-3">Theme-Farben</h3>
+            <div class="row row-cols-2 row-cols-md-4 row-cols-xl-8 g-3 mb-4">
+              <div class="col"><div class="rounded-3 overflow-hidden border"><div class="bg-primary p-4"></div><div class="p-2 small"><strong>Primary</strong><br><code>.btn-primary</code></div></div></div>
+              <div class="col"><div class="rounded-3 overflow-hidden border"><div class="bg-secondary p-4"></div><div class="p-2 small"><strong>Secondary</strong><br><code>.text-secondary</code></div></div></div>
+              <div class="col"><div class="rounded-3 overflow-hidden border"><div class="bg-success p-4"></div><div class="p-2 small"><strong>Success</strong><br><code>.btn-outline-success</code></div></div></div>
+              <div class="col"><div class="rounded-3 overflow-hidden border"><div class="bg-warning p-4"></div><div class="p-2 small"><strong>Warning</strong><br><code>.text-warning</code> (Sterne)</div></div></div>
+              <div class="col"><div class="rounded-3 overflow-hidden border"><div class="bg-danger p-4"></div><div class="p-2 small"><strong>Danger</strong><br><code>.bg-danger</code></div></div></div>
+              <div class="col"><div class="rounded-3 overflow-hidden border"><div class="bg-info p-4"></div><div class="p-2 small"><strong>Info</strong><br><code>.bg-info</code></div></div></div>
+              <div class="col"><div class="rounded-3 overflow-hidden border"><div class="bg-black p-4"></div><div class="p-2 small"><strong>Black</strong><br><code>.bg-black</code> (Reels)</div></div></div>
+              <div class="col"><div class="rounded-3 overflow-hidden border"><div class="bg-white p-4"></div><div class="p-2 small"><strong>White</strong><br><code>.bg-white</code></div></div></div>
+            </div>
+
+            <h3 class="h6 text-uppercase text-body-secondary fw-bold mb-3">Flächen &amp; Text (Dark-Theme)</h3>
+            <div class="row g-3">
+              <div class="col-md-4"><div class="bg-body border rounded-3 p-3 small"><strong>bg-body</strong><br><span class="text-body-secondary">Seitenhintergrund</span></div></div>
+              <div class="col-md-4"><div class="bg-body-secondary border rounded-3 p-3 small"><strong>bg-body-secondary</strong><br><span class="text-body-secondary">Eingabefelder, Akzente</span></div></div>
+              <div class="col-md-4"><div class="bg-body-tertiary border rounded-3 p-3 small"><strong>bg-body-tertiary</strong><br><span class="text-body-secondary">Navbar, Panels</span></div></div>
+              <div class="col-md-4"><div class="border border-secondary-subtle rounded-3 p-3 small"><strong>border-secondary-subtle</strong><br><span class="text-body-secondary">Standard-Rahmen für Poster &amp; Karten</span></div></div>
+              <div class="col-md-4"><div class="border rounded-3 p-3 small"><span class="text-body">text-body</span> &middot; <span class="text-muted">text-muted</span> &middot; <span class="text-black-50">text-black-50</span></div></div>
+              <div class="col-md-4"><div class="position-relative rounded-3 overflow-hidden border"><div class="bg-white bg-opacity-75 p-3 small text-dark"><strong>bg-white bg-opacity-75</strong><br>Nutzer-Leiste auf Postern</div></div></div>
+            </div>
+          </section>
+
+          <!-- ================= TYPOGRAFIE ================= -->
+          <section id="typografie" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Typografie</h2>
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="vstack gap-3">
+                  <div><span class="badge text-bg-secondary mb-1">.display-5 .fw-bold</span><p class="display-5 fw-bold mb-0">Dive right in!</p></div>
+                  <div><span class="badge text-bg-secondary mb-1">h1</span><h1 class="mb-0">Überschrift 1</h1></div>
+                  <div><span class="badge text-bg-secondary mb-1">h2 .fw-bold</span><h2 class="fw-bold mb-0">Überschrift 2</h2></div>
+                  <div><span class="badge text-bg-secondary mb-1">h3</span><h3 class="mb-0">Überschrift 3</h3></div>
+                  <div><span class="badge text-bg-secondary mb-1">h4 .fw-bold</span><h4 class="fw-bold mb-0">Reels Feed</h4></div>
+                  <div><span class="badge text-bg-secondary mb-1">h5</span><h5 class="mb-0">Überschrift 5</h5></div>
+                  <div><span class="badge text-bg-secondary mb-1">h6 .text-uppercase .small .fw-bold</span><h6 class="text-uppercase small fw-bold mb-0">Reviews From Friends</h6></div>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="vstack gap-3">
+                  <div><span class="badge text-bg-secondary mb-1">.lead</span><p class="lead mb-0">Explore the wide spectrum of opinionated film fans.</p></div>
+                  <div><span class="badge text-bg-secondary mb-1">p (Fließtext)</span><p class="mb-0">Share your personal opinion via short videos and interact with real film fans.</p></div>
+                  <div><span class="badge text-bg-secondary mb-1">.small .text-muted</span><p class="small text-muted mb-0">Watched 24 Feb 2026</p></div>
+                  <div><span class="badge text-bg-primary mb-1">.custom_serif-font</span><p class="custom_serif-font fs-6 lh-base mb-0">Dangerously ill with a rare blood disorder, Dr. Michael Morbius attempts a desperate gamble.</p></div>
+                  <div><span class="badge text-bg-primary mb-1">h2 .fw-bold .custom_serif-font</span><h2 class="fw-bold custom_serif-font mb-0">Interstellar <span class="text-muted fw-normal fs-4">2014</span></h2></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= ICONS ================= -->
+          <section id="icons" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Icons &amp; Symbole</h2>
+            <p class="text-body-secondary">Bootstrap Icons (<code>bi bi-*</code>) für Navigation &amp; Kacheln, Unicode-Zeichen für Ratings und Reel-Aktionen.</p>
+            <div class="d-flex flex-wrap gap-4 fs-3 mb-3">
+              <span title="bi-speedometer2"><i class="bi bi-speedometer2"></i></span>
+              <span title="bi-bar-chart-line"><i class="bi bi-bar-chart-line"></i></span>
+              <span title="bi-person"><i class="bi bi-person"></i></span>
+              <span title="bi-envelope"><i class="bi bi-envelope"></i></span>
+              <span title="bi-gear"><i class="bi bi-gear"></i></span>
+              <span title="bi-question-circle"><i class="bi bi-question-circle"></i></span>
+              <span class="vr"></span>
+              <span class="text-warning">★</span>
+              <span class="text-black-50">★</span>
+              <span>♡</span>
+              <span>💬</span>
+              <span>👁</span>
+              <span>⏱</span>
+              <span>▶</span>
+            </div>
+          </section>
+
+          <!-- ================= CUSTOM-KLASSEN ================= -->
+          <section id="custom" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Custom-Klassen <span class="text-body-secondary fs-6 fw-normal">aus style.css</span></h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle small">
+                <thead>
+                  <tr><th>Klasse</th><th>Wirkung</th><th>Einsatz</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>.custom_hero-gradient</code></td><td>Maske: weicher Ausblend-Verlauf an allen Rändern</td><td>Hero-Bild, Carousel, Film-Banner</td></tr>
+                  <tr><td><code>.custom_card-hover</code></td><td>Hebt beim Hover um 4px an + Schatten</td><td>Poster-Karten</td></tr>
+                  <tr><td><code>.custom_poster-aspect</code></td><td><code>aspect-ratio: 2/3</code></td><td>Filmposter</td></tr>
+                  <tr><td><code>.custom_serif-font</code></td><td>Georgia, serif</td><td>Filmtitel, Synopsis</td></tr>
+                  <tr><td><code>.custom_cursor-pointer</code></td><td>Zeiger-Cursor</td><td>klickbare Nicht-Links</td></tr>
+                  <tr><td><code>.custom_avatar</code></td><td>42 &times; 42 px</td><td>Profilbild im Reel</td></tr>
+                  <tr><td><code>.custom_reel-scroll-container</code></td><td>vertikales Scroll-Snapping, Scrollbar versteckt</td><td>Social Feed</td></tr>
+                  <tr><td><code>.custom_reel-slide</code></td><td>Snap-Punkt pro Slide</td><td>Social Feed</td></tr>
+                  <tr><td><code>.custom_reel-card</code></td><td>max. 550 &times; 1000 px</td><td>Video-Karte</td></tr>
+                  <tr><td><code>.custom_text-shadow</code></td><td>Textschatten für Lesbarkeit auf Video</td><td>Reel-Icons</td></tr>
+                  <tr><td><code>.custom_play-btn-circle</code></td><td>70 &times; 70 px</td><td>Play-Overlay</td></tr>
+                  <tr><td><code>.custom_tag</code></td><td>weiß, fett, Unterstreichung beim Hover</td><td>Hashtags</td></tr>
+                  <tr><td><code>.custom_user-link</code></td><td>leichtes Ausblenden beim Hover</td><td>Nutzername im Reel</td></tr>
+                  <tr><td><code>.pointer-events-none</code></td><td>klick-durchlässig</td><td>Overlays</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ================= NAVBAR ================= -->
+          <section id="navbar" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Navbar</h2>
+            <p class="text-body-secondary small">In der App mit <code>position-absolute top-0 bg-body-transparent</code> über dem Hero. Hier zur Darstellung in einem Rahmen.</p>
+            <div class="border rounded-3 overflow-hidden">
+              <nav class="navbar navbar-expand-lg navbar-dark bg-body-tertiary px-4">
+                <div class="container-fluid">
+                  <a class="navbar-brand d-lg-none" href="#">Filmstagram</a>
+                  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sgNavbar" aria-controls="sgNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                  </button>
+                  <div class="collapse navbar-collapse w-100 justify-content-evenly align-items-center" id="sgNavbar">
+                    <div class="d-lg-flex align-items-center">
+                      <a class="navbar-brand d-none d-lg-block me-4" href="#">Filmstagram</a>
+                      <div class="navbar-nav">
+                        <a class="nav-link active" aria-current="page" href="#">Profile</a>
+                        <a class="nav-link" href="#">Movies</a>
+                        <a class="nav-link" href="#">Watchlist</a>
+                        <a class="nav-link" href="#">Explore</a>
+                      </div>
+                    </div>
+                    <form class="d-flex my-0" role="search">
+                      <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                      <button class="btn btn-outline-success" type="submit">Search</button>
+                    </form>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </section>
+
+          <!-- ================= BUTTONS ================= -->
+          <section id="buttons" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Buttons</h2>
+            <div class="row g-4">
+              <div class="col-lg-6">
+                <h3 class="h6 text-uppercase text-body-secondary fw-bold mb-3">Aktionen</h3>
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                  <button type="button" class="btn btn-primary btn-lg px-4">Find your Film-DNA</button>
+                  <button type="button" class="btn btn-outline-secondary btn-lg px-4">Explore the Feed</button>
+                </div>
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                  <button type="button" class="btn btn-primary">Primary</button>
+                  <button type="button" class="btn btn-outline-success">Search</button>
+                  <button type="button" class="w-auto btn btn-primary">Sign in</button>
+                </div>
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                  <a href="#" class="btn btn-outline-secondary rounded-pill px-4 py-2 text-uppercase fw-medium small">Impressum &amp; Haftungsausschluss</a>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <h3 class="h6 text-uppercase text-body-secondary fw-bold mb-3">Kachel-Buttons (Home)</h3>
+                <div class="row row-cols-3 g-3">
+                  <div class="col">
+                    <a href="#" class="btn border w-100 h-100 py-4 d-flex flex-column align-items-center justify-content-center text-decoration-none shadow-sm">
+                      <i class="bi bi-speedometer2 fs-3 mb-1"></i><span class="fw-medium">Dashboard</span>
+                    </a>
+                  </div>
+                  <div class="col">
+                    <a href="#" class="btn border w-100 h-100 py-4 d-flex flex-column align-items-center justify-content-center text-decoration-none shadow-sm">
+                      <i class="bi bi-person fs-3 mb-1"></i><span class="fw-medium">Profile</span>
+                    </a>
+                  </div>
+                  <div class="col">
+                    <a href="#" class="btn border w-100 h-100 py-4 d-flex flex-column align-items-center justify-content-center text-decoration-none shadow-sm">
+                      <i class="bi bi-gear fs-3 mb-1"></i><span class="fw-medium">Settings</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= FORMULARE ================= -->
+          <section id="formulare" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Formulare</h2>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <h3 class="h6 text-uppercase text-body-secondary fw-bold mb-3">Suche</h3>
+                <form class="d-flex" role="search">
+                  <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                  <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+              </div>
+              <div class="col-md-6">
+                <h3 class="h6 text-uppercase text-body-secondary fw-bold mb-3">Login (Floating Labels)</h3>
+                <form class="text-center">
+                  <h4 class="h5 mb-3 fw-normal">Please sign in</h4>
+                  <div class="form-floating mb-2">
+                    <input type="email" class="form-control" id="sgEmail" placeholder="name@example.com">
+                    <label for="sgEmail">Email address</label>
+                  </div>
+                  <div class="form-floating mb-3">
+                    <input type="password" class="form-control" id="sgPassword" placeholder="Passwort">
+                    <label for="sgPassword">Password</label>
+                  </div>
+                  <div class="form-check d-inline-block mb-3">
+                    <input class="form-check-input" type="checkbox" value="remember-me" id="sgRemember">
+                    <label class="form-check-label" for="sgRemember">Remember me</label>
+                  </div>
+                  <button class="w-100 btn btn-lg btn-primary" type="button">Sign in</button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= HERO ================= -->
+          <section id="hero" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Hero</h2>
+            <div class="ratio ratio-21x9">
+              <img src="assets/img/morbius.jpg" class="object-fit-cover custom_hero-gradient" alt="Hero-Bild">
+            </div>
+            <div class="text-center pt-5">
+              <h1 class="display-5 fw-bold">Dive right in!</h1>
+              <div class="col-lg-6 mx-auto">
+                <p class="lead mb-4">Explore the wide spectrum of opinionated film fans. Share your personal opinion via short videos and interact with real film fans.<br>No critics, just enjoyers!</p>
+                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                  <button type="button" class="btn btn-primary btn-lg px-4">Find your Film-DNA</button>
+                  <button type="button" class="btn btn-outline-secondary btn-lg px-4">Explore the Feed</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= CAROUSEL ================= -->
+          <section id="carousel" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Carousel</h2>
+            <div id="sgCarousel" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner rounded">
+                <div class="carousel-item active">
+                  <div class="ratio ratio-21x9">
+                    <img src="assets/img/posters/Interstellar.webp" class="object-fit-cover custom_hero-gradient" alt="Interstellar">
+                  </div>
+                  <div class="carousel-caption d-none d-md-block text-start start-0 ms-4">
+                    <div class="bg-dark bg-opacity-50 rounded p-3 d-inline-block"><h3 class="mb-1 text-white">Interstellar</h3></div>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <div class="ratio ratio-21x9">
+                    <img src="assets/img/posters/The Matrix.webp" class="object-fit-cover custom_hero-gradient" alt="The Matrix">
+                  </div>
+                  <div class="carousel-caption d-none d-md-block text-start start-0 ms-4">
+                    <div class="bg-dark bg-opacity-50 rounded p-3 d-inline-block"><h3 class="mb-1 text-white">The Matrix</h3></div>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <div class="ratio ratio-21x9">
+                    <img src="assets/img/posters/Dunkirk.webp" class="object-fit-cover custom_hero-gradient" alt="Dunkirk">
+                  </div>
+                  <div class="carousel-caption d-none d-md-block text-start start-0 ms-4">
+                    <div class="bg-dark bg-opacity-50 rounded p-3 d-inline-block"><h3 class="mb-1 text-white">Dunkirk</h3></div>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#sgCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#sgCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ================= POSTER-KARTEN ================= -->
+          <section id="karten" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Poster-Karten</h2>
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <h3 class="h6 text-uppercase text-body-secondary fw-bold mb-3">Review-Karte (Home) &ndash; mit Hover</h3>
+                <div class="row row-cols-2 row-cols-md-3 g-3">
+                  <div class="col">
+                    <div class="custom_card-hover card bg-transparent border-0">
+                      <div class="position-relative rounded overflow-hidden border border-secondary-subtle">
+                        <img src="assets/img/posters/Arrival.webp" class="card-img-top object-fit-cover custom_poster-aspect" alt="Arrival">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-2 d-flex align-items-center bg-white bg-opacity-75">
+                          <div class="rounded-circle bg-secondary me-2 p-1"></div>
+                          <span class="text-truncate fw-medium small text-dark">Peter Harz</span>
+                        </div>
+                      </div>
+                      <div class="d-flex justify-content-between align-items-center mt-2 px-1">
+                        <div class="text-warning small">★★★★<span class="text-black-50">★</span></div>
+                        <span class="text-muted small">Sep 24</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div class="custom_card-hover card bg-transparent border-0">
+                      <div class="position-relative rounded overflow-hidden border border-secondary-subtle">
+                        <img src="assets/img/posters/Heat.webp" class="card-img-top object-fit-cover custom_poster-aspect" alt="Heat">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-2 d-flex align-items-center bg-white bg-opacity-75">
+                          <div class="rounded-circle bg-secondary me-2 p-1"></div>
+                          <span class="text-truncate fw-medium small text-dark">Hans Peter</span>
+                        </div>
+                      </div>
+                      <div class="d-flex justify-content-between align-items-center mt-2 px-1">
+                        <div class="text-warning small">★★<span class="text-black-50">★★★</span></div>
+                        <span class="text-muted small">Sep 24</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div class="custom_card-hover card bg-transparent border-0">
+                      <div class="position-relative rounded overflow-hidden border border-secondary-subtle">
+                        <img src="assets/img/posters/Get Out.webp" class="card-img-top object-fit-cover custom_poster-aspect" alt="Get Out">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-2 d-flex align-items-center bg-white bg-opacity-75">
+                          <div class="rounded-circle bg-secondary me-2 p-1"></div>
+                          <span class="text-truncate fw-medium small text-dark">Josef M. Michi</span>
+                        </div>
+                      </div>
+                      <div class="d-flex justify-content-between align-items-center mt-2 px-1">
+                        <div class="text-warning small">★★★½<span class="text-black-50">★</span></div>
+                        <span class="text-muted small">Sep 24</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <h3 class="h6 text-uppercase text-body-secondary fw-bold mb-3">Listen-Poster (Movies)</h3>
+                <div class="row row-cols-2 g-3">
+                  <div class="col custom_card-hover">
+                    <a href="#"><img src="assets/img/posters/Tenet.webp" class="img-fluid rounded border border-secondary-subtle shadow-sm w-100 object-fit-cover custom_poster-aspect" alt="Tenet"></a>
+                    <p class="mt-2 mb-0">Tenet</p>
+                  </div>
+                  <div class="col custom_card-hover">
+                    <a href="#"><img src="assets/img/posters/Drive (2011).webp" class="img-fluid rounded border border-secondary-subtle shadow-sm w-100 object-fit-cover custom_poster-aspect" alt="Drive"></a>
+                    <p class="mt-2 mb-0">Drive</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= SECTION-HEADER ================= -->
+          <section id="section-header" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Section-Header</h2>
+            <div class="d-flex justify-content-between align-items-end border-bottom pb-2 mb-3">
+              <h6 class="text-uppercase mb-0 small fw-bold">Top 10 of the week</h6>
+              <a href="#" class="text-decoration-none text-muted text-uppercase small">All Activity</a>
+            </div>
+            <p class="small text-body-secondary mb-0">Darunter folgt eine horizontal scrollbare Reihe: <code>.row .flex-nowrap .overflow-x-auto</code></p>
+          </section>
+
+          <!-- ================= FILM-DETAIL ================= -->
+          <section id="film-detail" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Film-Detail</h2>
+            <div class="row g-4">
+              <div class="col-md-3 col-lg-2">
+                <img src="assets/img/posters/Interstellar.webp" class="img-fluid rounded border border-secondary-subtle shadow-sm w-100 mb-2" alt="Interstellar Poster">
+                <div class="text-center mt-2">
+                  <div class="text-muted mb-1 text-uppercase small fw-semibold">Average Rating</div>
+                  <div class="text-warning fs-5">★★★★<span class="text-black-50">★</span></div>
+                  <div class="text-muted small mt-1">4.3/5</div>
+                </div>
+              </div>
+              <div class="col-md-9 col-lg-10">
+                <div class="border-bottom border-secondary-subtle pb-3 mb-3">
+                  <h2 class="mb-1 fw-bold custom_serif-font">Interstellar <span class="text-muted fw-normal fs-4">2014</span></h2>
+                  <p class="text-muted small mb-0"><em>Original Title: Interstellar</em></p>
+                </div>
+                <h6 class="text-uppercase text-muted mb-3 small fw-semibold">Science Fiction • Drama • Adventure</h6>
+                <div class="custom_serif-font fs-6 lh-base">
+                  <p>Als die Erde unbewohnbar zu werden droht, bricht eine Gruppe von Forschenden durch ein Wurmloch auf, um eine neue Heimat für die Menschheit zu finden.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= AKTIONS-PANEL ================= -->
+          <section id="aktionspanel" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Aktions-Panel</h2>
+            <div class="row">
+              <div class="col-md-6 col-lg-4">
+                <div class="card border-secondary-subtle shadow-sm">
+                  <div class="card-body border-bottom border-secondary-subtle d-flex justify-content-around text-center py-2 user-select-none">
+                    <div class="w-50 custom_cursor-pointer" data-sg-toggle="review">
+                      <div data-sg-state="off" class="text-muted mt-2 opacity-50">
+                        <div class="fs-2 lh-1">👁</div><div class="small mt-1">Watch</div>
+                      </div>
+                      <div data-sg-state="on" class="d-none mt-2 text-warning">
+                        <div class="fs-2 lh-1">👁</div><div class="small mt-1">Watched</div>
+                      </div>
+                    </div>
+                    <div class="w-50 custom_cursor-pointer" data-sg-toggle="watchlist">
+                      <div data-sg-state="off" class="text-muted mt-2 opacity-50">
+                        <div class="fs-3 lh-1">⏱</div><div class="small mt-1">Watchlist</div>
+                      </div>
+                      <div data-sg-state="on" class="d-none mt-2 text-primary">
+                        <div class="fs-3 lh-1">⏱</div><div class="small lh-sm mt-1">On your<br>watchlist</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-body border-bottom border-secondary-subtle text-center py-3">
+                    <div class="text-muted mb-1 small">Rate</div>
+                    <div id="sg-rating" class="d-inline-flex justify-content-center fs-1 custom_cursor-pointer">
+                      <span class="star text-black-50">★</span><span class="star text-black-50">★</span><span class="star text-black-50">★</span><span class="star text-black-50">★</span><span class="star text-black-50">★</span>
+                    </div>
+                  </div>
+                  <div class="list-group list-group-flush text-center small">
+                    <a href="#" class="list-group-item list-group-item-action py-3 text-muted">Review or log...</a>
+                    <a href="#" class="list-group-item list-group-item-action py-3 text-muted">Add to lists...</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-8 mt-4 mt-md-0">
+                <ul class="list-unstyled small text-body-secondary">
+                  <li class="mb-2"><i class="bi bi-hand-index me-2"></i>Watch / Watchlist anklicken: Zustand wechselt per <code>.d-none</code></li>
+                  <li class="mb-2"><i class="bi bi-star me-2"></i>Sterne: Hover = Vorschau, Klick = Bewertung (<code>.text-warning</code> / <code>.text-black-50</code>)</li>
+                  <li><i class="bi bi-list me-2"></i>Menü: <code>.list-group-flush</code> mit <code>.list-group-item-action</code></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= REVIEW & ALERT ================= -->
+          <section id="review" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Review &amp; Alert</h2>
+            <article class="border-top border-bottom p-3 mb-4">
+              <p class="fw-bold mb-1">Bester Film des Jahres!</p>
+              <p class="text-muted mb-0">Visuell überwältigend und emotional bis zur letzten Minute. 10/10</p>
+            </article>
+            <div class="alert alert-warning text-center mb-0">Movie not found.</div>
+          </section>
+
+          <!-- ================= REEL-KARTE ================= -->
+          <section id="reel" class="mb-5 pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Reel-Karte</h2>
+            <div class="row g-4 align-items-center">
+              <div class="col-sm-8 col-md-6 col-lg-4">
+                <div class="w-100 position-relative bg-black rounded overflow-hidden custom_reel-card custom_poster-aspect">
+                  <video src="assets/videos/src/clip4starwars.mp4" class="w-100 h-100 object-fit-cover" preload="metadata" muted loop playsinline></video>
+
+                  <div class="position-absolute top-50 start-50 translate-middle pointer-events-none z-2">
+                    <div class="bg-black bg-opacity-50 rounded-circle p-3 d-flex align-items-center justify-content-center custom_play-btn-circle">
+                      <span class="text-white fs-1 lh-1">▶</span>
+                    </div>
+                  </div>
+
+                  <div class="position-absolute end-0 bottom-0 mb-5 me-3 d-flex flex-column align-items-center z-2">
+                    <div class="text-center mb-4 custom_cursor-pointer">
+                      <div class="text-white fs-1 lh-1 custom_text-shadow">♡</div>
+                      <div class="text-white small custom_text-shadow">2450</div>
+                    </div>
+                    <div class="text-center custom_cursor-pointer">
+                      <div class="text-white fs-2 lh-1 custom_text-shadow">💬</div>
+                      <div class="text-white small fw-medium mt-1 custom_text-shadow">112</div>
+                    </div>
+                  </div>
+
+                  <div class="position-absolute start-0 bottom-0 mb-4 ms-3 pe-5 z-2">
+                    <a href="#" class="d-flex align-items-center mb-2 text-decoration-none custom_user-link">
+                      <img src="webanwendung/profilbild.jpg" class="rounded-circle object-fit-cover me-2 border border-light border-opacity-25 custom_avatar" alt="Profilbild">
+                      <h6 class="mb-0 text-white fw-bold custom_text-shadow">Michi1</h6>
+                    </a>
+                    <p class="text-white mb-0 custom_text-shadow">
+                      Möge die Macht mit euch sein!
+                      <a href="#" class="custom_tag">#starwars</a>
+                      <a href="#" class="custom_tag">#jedi</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <ul class="list-unstyled small text-body-secondary">
+                  <li class="mb-2">Feed-Wrapper: <code>.vh-100 .overflow-y-scroll .custom_reel-scroll-container</code></li>
+                  <li class="mb-2">Jede Slide: <code>.custom_reel-slide</code>, Karte: <code>.custom_reel-card .bg-black .rounded</code></li>
+                  <li class="mb-2">Overlays: <code>.position-absolute .z-2</code>, Text mit <code>.custom_text-shadow</code></li>
+                  <li>Hashtags: <code>.custom_tag</code>, Nutzer: <code>.custom_user-link</code> + <code>.custom_avatar</code></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= FOOTER ================= -->
+          <section id="footer" class="pt-4">
+            <h2 class="h3 fw-bold border-bottom pb-2 mb-4">Footer</h2>
+            <footer class="py-5 border-top border-secondary-subtle">
+              <div class="container text-center">
+                <a href="#" class="btn btn-outline-secondary rounded-pill px-4 py-2 text-uppercase fw-medium small">Impressum &amp; Haftungsausschluss</a>
+                <div class="text-muted mt-3 small">&copy; 2026 Filmstagram. All rights reserved.</div>
+              </div>
+            </footer>
+          </section>
+
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Watch / Watchlist umschalten
+      document.querySelectorAll('[data-sg-toggle]').forEach((control) => {
+        control.addEventListener('click', () => {
+          control.querySelectorAll('[data-sg-state]').forEach((state) => state.classList.toggle('d-none'));
+        });
+      });
+
+      // Interaktive Sterne-Bewertung
+      const stars = document.querySelectorAll('#sg-rating .star');
+      let currentRating = 0;
+      const updateStars = (rating) => {
+        stars.forEach((star, index) => {
+          star.classList.toggle('text-warning', index < rating);
+          star.classList.toggle('text-black-50', index >= rating);
+        });
+      };
+      stars.forEach((star, index) => {
+        star.addEventListener('mouseover', () => updateStars(index + 1));
+        star.addEventListener('mouseout', () => updateStars(currentRating));
+        star.addEventListener('click', () => {
+          currentRating = index + 1;
+          updateStars(currentRating);
+        });
+      });
+
+      // Reel-Video: Klick auf die Karte startet/pausiert
+      const reelCard = document.querySelector('#reel .custom_reel-card');
+      const reelVideo = reelCard.querySelector('video');
+      const playIcon = reelCard.querySelector('.custom_play-btn-circle').parentElement;
+      reelCard.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        if (reelVideo.paused) {
+          reelVideo.play().catch(() => {});
+          playIcon.classList.add('d-none');
+        } else {
+          reelVideo.pause();
+          playIcon.classList.remove('d-none');
+        }
+      });
+    </script>
+  </body>
+</html>

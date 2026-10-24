@@ -8,7 +8,7 @@ services:
     ports:
       - 3380:80
     volumes:
-      - ./craft/:/var/www/html
+      - ./craft/:/var/www/html:Z
     depends_on:
       - craft_db
     networks:
@@ -23,7 +23,7 @@ services:
       - MYSQL_DATABASE=craftdb
       - TZ=Europe/Berlin
     volumes:
-      - ./data:/var/lib/mysql
+      - ./data:/var/lib/mysql:Z
     ports:
       - 3381:3306
     networks:

@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+{% block content %}
+
+<!-- Outer Scroll Container (Full Viewport, Handles Scrolling & Snapping) -->
+<div class="vh-100 overflow-y-scroll d-flex flex-column align-items-center" style="scroll-snap-type: y mandatory; scrollbar-width: none;">
+    <!-- ================= VIDEO 1 ITEM (Direct Child of Scroll Container) ================= -->
+    {% for i in 1..10 %}
+    <div class="w-100 vh-100 d-flex justify-content-center align-items-center flex-shrink-0" style="scroll-snap-align: start; scroll-snap-stop: always;">
+
+      <!-- Reel Card Container -->
+      <div class="w-100 h-100 position-relative bg-black rounded overflow-hidden" style="max-width: 550px; max-height: 1000px;">
+
+        <!-- Video Element -->
+        <video src="/webanwendung/starwarsvid.mp4" class="w-100 h-100 object-fit-cover" autoplay loop playsinline></video>
+
+        <!-- Gradient Overlay -->
+        <div class="position-absolute bottom-0 start-0 w-100 h-50 z-1"></div>
+
+        <!-- Action Buttons (Right) -->
+        <div class="position-absolute end-0 bottom-0 mb-5 me-3 d-flex flex-column align-items-center z-2">
+
+          <!-- Like Button -->
+          <div class="text-center mb-4" style="cursor: pointer;" onclick="toggleTikTokLike('like1')">
+            <div id="like1-icon" class="text-white" style="font-size: 2.2rem; line-height: 1; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">♡</div>
+            <div id="like1-count">805</div>
+          </div>
+
+          <!-- Comment Button -->
+          <div class="text-center" style="cursor: pointer;" data-bs-toggle="offcanvas" data-bs-target="#commentOffcanvas">
+            <div class="text-white" style="font-size: 2rem; line-height: 1; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">💬</div>
+            <div class="text-white small fw-medium mt-1" style=>41</div>
+          </div>
+
+        </div>
+
+        <!-- Profile & Description (Left) -->
+        <div class="position-absolute start-0 bottom-0 mb-4 ms-3 pe-5 z-2">
+          <div class="d-flex align-items-center mb-2">
+            <img src="profilbild.jpg" class="rounded-circle object-fit-cover me-2 border border-light border-opacity-25" style="width: 42px; height: 42px;" alt="Profile">
+            <div>
+              <h6 class="mb-0 text-white fw-bold">Michi1</h6>
+            </div>
+          </div>
+
+          <p class="text-white mb-0">
+            Star wars ist so toll woww ich liebe starwars.
+          </p>
+        </div>
+
+      </div>
+    </div> <!-- End Video 1 Item -->
+    {% endfor %}
+</div> <!-- End Outer Scroll Container -->
+
+{% endblock %}

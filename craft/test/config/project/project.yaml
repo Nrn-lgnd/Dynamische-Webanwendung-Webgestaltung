@@ -1,0 +1,23 @@
+dateModified: 1792765189
+email:
+  fromEmail: meeno.sonne@stu.haw-kiel.de
+  fromName: dywe
+  transportType: craft\mail\transportadapters\Sendmail
+meta:
+  __names__:
+    0fbbf2e1-606b-4fe4-ac42-93b09997557b: 'Public Schema' # Public Schema
+    09e79744-d5fa-4c30-98df-3fe403760dea: dywe # dywe
+    c15212e6-1edc-4684-b46b-450f397a06d6: dywe # dywe
+system:
+  edition: solo
+  live: true
+  name: dywe
+  schemaVersion: 5.11.0.2
+  timeZone: America/Los_Angeles
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

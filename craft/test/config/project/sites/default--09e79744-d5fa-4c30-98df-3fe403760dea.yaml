@@ -1,0 +1,8 @@
+baseUrl: $PRIMARY_SITE_URL
+handle: default
+hasUrls: true
+language: de-DE
+name: dywe
+primary: true
+siteGroup: c15212e6-1edc-4684-b46b-450f397a06d6 # dywe
+sortOrder: 1
