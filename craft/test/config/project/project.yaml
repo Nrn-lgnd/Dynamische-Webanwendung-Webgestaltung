@@ -1,13 +1,40 @@
-dateModified: 1792765189
+dateModified: 1793882446
 email:
   fromEmail: meeno.sonne@stu.haw-kiel.de
   fromName: dywe
   transportType: craft\mail\transportadapters\Sendmail
+fs:
+  images:
+    hasUrls: true
+    name: Images
+    settings:
+      path: '@webroot/assets/img'
+    type: craft\fs\Local
+    url: 'http://localhost:3380/assets/img'
 meta:
   __names__:
+    0e2a43e5-01b6-4001-b889-047a8e8ea174: 'Card Link' # Card Link
     0fbbf2e1-606b-4fe4-ac42-93b09997557b: 'Public Schema' # Public Schema
+    2a1de025-242b-420a-b51d-8180717d6e17: Card # Card
+    2c1c7bc2-377b-405c-8b90-b103eb89bcc0: 'Button Text' # Button Text
+    2cb261e6-b905-4031-ab05-93789acd5b24: 'Side Scroll' # Side Scroll
+    4ba127e6-a083-4c98-b133-789459237a6c: Images # Images
+    7fbbd9a5-7734-4c72-b04b-fdcd66826c99: 'Button Grid' # Button Grid
+    8e20d1ba-59b9-421f-b402-59031f20c399: 'Button Grid' # Button Grid
+    9aab16d2-58c9-4a6d-8e6c-219947c7d26d: 'Card Image' # Card Image
     09e79744-d5fa-4c30-98df-3fe403760dea: dywe # dywe
+    345cc94b-8e1c-4eed-b62c-1e6ae461a9e3: 'Side Scroll' # Side Scroll
+    832a9491-9a2f-476f-814c-9aa866539218: 'Home Page' # Home Page
+    1665eb2e-5af8-44b3-9eda-e5e5806d1686: 'Hero Image' # Hero Image
+    8838caaa-ed4b-416f-a11f-458f34b01fd5: 'Button Link' # Button Link
+    8092254f-dad3-4bbe-89b6-56b883d19bba: 'Hero Banner' # Hero Banner
+    b3ef529f-1636-43ed-901b-6e1d33fb06b3: 'Dashboard Button' # Dashboard Button
+    b74b46ea-f91a-4feb-a726-419cbd21ecc7: 'Button Icon' # Button Icon
     c15212e6-1edc-4684-b46b-450f397a06d6: dywe # dywe
+    eb11dca1-407f-48a7-8366-2f5cdaee9b68: heroTitle # heroTitle
+    f9cb80a4-5f03-4ee1-aac8-77913c4df6b7: 'Hero Description' # Hero Description
+    f1311ba3-069c-421e-8814-4c85692eb984: home # home
+    f16570de-3798-464e-bad3-b1c9ff927933: 'Page Builder' # Page Builder
 system:
   edition: solo
   live: true

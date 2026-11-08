@@ -1,0 +1,14 @@
+<div class="col-12 col-xl-10 mx-auto my-5">
+  {# Added justify-content-center to center the items #}
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3 justify-content-center">
+    {% for button in block.buttonGrid.all() %}
+      <div class="col">
+        {% set link_url = button.buttonLink.url is defined ? block.buttonLink.url : block.buttonLink %}
+        <a href="{{ link_url }}" class="btn btn-outline-secondary border-secondary-subtle w-100 h-100 py-3 d-flex flex-column align-items-center justify-content-center gap-2 custom_card-hover text-decoration-none rounded-3">
+          <i class="bi {{ button.buttonIcon }} fs-3 text-danger"></i>
+          <span class="fw-semibold small">{{ button.buttonText }}</span>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</div>

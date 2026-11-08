@@ -4,55 +4,7 @@
 <div class="vh-100 overflow-y-scroll d-flex flex-column align-items-center custom_reel-scroll-container">
 
     {% for post in posts %}
-        <!-- Slide element -->
-        <div class="w-100 vh-100 d-flex justify-content-center align-items-center flex-shrink-0 custom_reel-slide">
-          <div class="w-100 h-100 position-relative bg-black rounded-4 overflow-hidden custom_reel-card custom_cursor-pointer border border-secondary-subtle">
-
-            <video src="/assets/videos/src/{{ post.post_video_file }}" class="w-100 h-100 object-fit-cover custom_reel-video" loop playsinline></video>
-
-            <!-- Play Overlay Icon -->
-            <div class="position-absolute top-50 start-50 translate-middle custom_play-icon custom_pointer-events-none z-2 d-none">
-              <div class="bg-dark bg-opacity-75 rounded-circle p-3 d-flex align-items-center justify-content-center custom_play-btn-circle backdrop-blur">
-                <span class="text-white fs-1 lh-1">▶</span>
-              </div>
-            </div>
-
-            <div class="position-absolute bottom-0 start-0 w-100 h-50 z-1 custom_pointer-events-none custom_bottom-gradient"></div>
-
-            <!-- Action Buttons -->
-            <div class="position-absolute end-0 bottom-0 mb-5 me-3 d-flex flex-column align-items-center gap-3 z-2">
-              <div class="text-center custom_cursor-pointer" onclick="toggleTikTokLike('like{{ post.id }}')">
-                <div id="like{{ post.id }}-icon" class="text-white fs-1 lh-1 custom_text-shadow">♡</div>
-                <div id="like{{ post.id }}-count" class="text-white small fw-bold">{{ post.post_likes|default(0) }}</div>
-              </div>
-              <div class="text-center custom_cursor-pointer" data-bs-toggle="offcanvas" data-bs-target="#commentOffcanvas">
-                <div class="text-white fs-2 lh-1 custom_text-shadow">💬</div>
-                <div class="text-white small fw-bold mt-1">{{ post.post_comments|default(0) }}</div>
-              </div>
-            </div>
-
-            <!-- Profile & Description -->
-            <div class="position-absolute start-0 bottom-0 mb-4 ms-3 pe-5 z-2">
-              <a href="?route=social&user={{ post.username|url_encode }}" class="d-flex align-items-center mb-2 text-decoration-none custom_user-link">
-                <img src="/assets/img/{{ post.user_image|default('profilbild.jpg') }}" class="rounded-circle object-fit-cover me-2 border border-light border-opacity-25 custom_avatar" alt="{{ post.username }}">
-                <div>
-                  <h6 class="mb-0 text-white fw-bold">{{ post.username }}</h6>
-                </div>
-              </a>
-
-              <p class="text-white mb-0 small">
-                {{ post.post_text }}
-                {% if post.tags %}
-                    {% set tagList = post.tags|split(',') %}
-                    {% for tag in tagList %}
-                        <a href="?route=social&tag={{ tag|trim|url_encode }}" class="custom_tag">#{{ tag|trim }}</a>
-                    {% endfor %}
-                {% endif %}
-              </p>
-            </div>
-
-          </div>
-        </div>
+        {% include 'partials/reel_slide.html.twig' with { post: post } %}
     {% else %}
         <div class="w-100 vh-100 d-flex justify-content-center align-items-center text-white">
             <p class="fs-4">No posts found.</p>

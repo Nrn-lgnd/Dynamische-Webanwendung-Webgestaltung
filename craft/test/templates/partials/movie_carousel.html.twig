@@ -1,0 +1,26 @@
+<div id="movieCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+  <div class="carousel-inner rounded-4 overflow-hidden border border-secondary-subtle shadow-lg">
+    {% for i in carousel_range %}
+      <div class="carousel-item {{ loop.first ? 'active' : '' }}">
+        <div class="ratio ratio-21x9">
+         <img src="/assets/img/posters/{{ movies[i].image_filename }}" class="object-fit-cover custom_hero-gradient" alt="{{ movies[i].title }}">
+        </div>
+        <div class="carousel-caption d-none d-md-block text-start start-0 bottom-0 p-4 mb-3 ms-4">
+          <div class="bg-dark bg-opacity-75 rounded-3 p-3 d-inline-block border border-secondary-subtle backdrop-blur">
+            <span class="badge bg-danger mb-2">Featured Film</span>
+            <h3 class="mb-0 text-white fw-bold">{{ movies[i].title }}</h3>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#movieCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#movieCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>

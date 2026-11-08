@@ -6,137 +6,39 @@
 
 {% block content %}
 <div class="container py-4">
-
   <!-- Hero Section -->
-  <div class="position-relative rounded-4 overflow-hidden mb-5 border border-secondary-subtle shadow-lg">
-    <div class="ratio ratio-21x9">
-      <img src="/assets/img/morbius.jpg" class="object-fit-cover custom_hero-gradient" alt="Featured Film Banner" />
-    </div>
-    <div class="position-absolute bottom-0 start-0 w-100 p-4 p-md-5 d-flex flex-column align-items-start justify-content-end custom_hero-overlay">
-      <h1 class="display-4 fw-black text-white text-shadow-sm mb-2">Dive Right In!</h1>
-      <p class="lead text-light mb-4 col-12 col-md-8 col-lg-6">
-        Explore opinions from true film lovers. Share your personal takes via short reels and connect with real fans. No critics—just enjoyers!
-      </p>
-      <div class="d-flex flex-wrap gap-3">
-        <a href="/test" class="btn btn-danger btn-lg px-4 gap-2 fw-semibold d-inline-flex align-items-center">
-          <i class="bi bi-compass"></i> Find your Film-DNA
-        </a>
-        <a href="/social" class="btn btn-outline-light btn-lg px-4 gap-2 fw-semibold d-inline-flex align-items-center">
-          <i class="bi bi-play-circle"></i> Explore the Feed
-        </a>
-      </div>
-    </div>
-  </div>
+  {% include 'partials/hero_banner.html.twig' with {
+    image_src: '/assets/img/morbius.jpg',
+    title: 'Dive Right In!',
+    description: 'Explore opinions from true film lovers. Share your personal takes via short reels and connect with real fans. No critics—just enjoyers!'
+  } %}
 
   <!-- Quick Nav Dashboard Grid -->
-  <div class="col-12 col-xl-10 mx-auto my-5">
-    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
-      <div class="col">
-        <a href="#" class="btn btn-outline-secondary border-secondary-subtle w-100 h-100 py-3 d-flex flex-column align-items-center justify-content-center gap-2 custom_card-hover text-decoration-none rounded-3">
-          <i class="bi bi-speedometer2 fs-3 text-danger"></i>
-          <span class="fw-semibold small">Dashboard</span>
-        </a>
-      </div>
-      <div class="col">
-        <a href="#" class="btn btn-outline-secondary border-secondary-subtle w-100 h-100 py-3 d-flex flex-column align-items-center justify-content-center gap-2 custom_card-hover text-decoration-none rounded-3">
-          <i class="bi bi-bar-chart-line fs-3 text-info"></i>
-          <span class="fw-semibold small">Analytics</span>
-        </a>
-      </div>
-      <div class="col">
-        <a href="#" class="btn btn-outline-secondary border-secondary-subtle w-100 h-100 py-3 d-flex flex-column align-items-center justify-content-center gap-2 custom_card-hover text-decoration-none rounded-3">
-          <i class="bi bi-person fs-3 text-primary"></i>
-          <span class="fw-semibold small">Profile</span>
-        </a>
-      </div>
-      <div class="col">
-        <a href="#" class="btn btn-outline-secondary border-secondary-subtle w-100 h-100 py-3 d-flex flex-column align-items-center justify-content-center gap-2 custom_card-hover text-decoration-none rounded-3">
-          <i class="bi bi-envelope fs-3 text-warning"></i>
-          <span class="fw-semibold small">Messages</span>
-        </a>
-      </div>
-      <div class="col">
-        <a href="#" class="btn btn-outline-secondary border-secondary-subtle w-100 h-100 py-3 d-flex flex-column align-items-center justify-content-center gap-2 custom_card-hover text-decoration-none rounded-3">
-          <i class="bi bi-gear fs-3 text-light"></i>
-          <span class="fw-semibold small">Settings</span>
-        </a>
-      </div>
-      <div class="col">
-        <a href="#" class="btn btn-outline-secondary border-secondary-subtle w-100 h-100 py-3 d-flex flex-column align-items-center justify-content-center gap-2 custom_card-hover text-decoration-none rounded-3">
-          <i class="bi bi-question-circle fs-3 text-success"></i>
-          <span class="fw-semibold small">Help</span>
-        </a>
-      </div>
-    </div>
-  </div>
+  {% include 'partials/dashboard_grid.html.twig' %}
 
   <!-- Section: Reviews From Friends -->
-  <div class="mb-5">
-    <div class="d-flex justify-content-between align-items-center border-bottom border-secondary-subtle pb-2 mb-3">
-      <h5 class="text-uppercase mb-0 fw-bold fs-6 text-secondary tracking-wider">Reviews From Friends</h5>
-      <a href="#" class="text-decoration-none text-danger small fw-semibold">
-        All Activity <i class="bi bi-arrow-right"></i>
-      </a>
-    </div>
-
-    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3 d-flex flex-row flex-nowrap overflow-x-auto pb-3 custom_horizontal-scroll">
-      {% for i in 21..34 %}
-      <div class="col flex-shrink-0">
-        <div class="custom_card-hover card bg-body-tertiary border border-secondary-subtle h-100">
-          <div class="position-relative overflow-hidden">
-            <a href="/movies/{{ movies[i].id }}">
-              <img src="assets/img/posters/{{ movies[i].image_filename }}" class="card-img-top object-fit-cover custom_poster-aspect" alt="Movie Poster">
-            </a>
-            <div class="position-absolute bottom-0 start-0 w-100 p-2 d-flex align-items-center bg-dark bg-opacity-75 text-white backdrop-blur">
-              <span class="rounded-circle bg-secondary me-2 custom_avatar-xs"></span>
-              <span class="text-truncate fw-medium fs-7">Peter Harz</span>
-            </div>
-          </div>
-          <div class="card-body p-2 d-flex justify-content-between align-items-center">
-            <div class="text-warning small fs-7">
-              ★★★★<span class="text-secondary">★</span>
-            </div>
-            <span class="text-secondary small fs-7">Sep 24</span>
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
+  {% include 'partials/movie_section.html.twig' with {
+    section_title: 'Reviews From Friends',
+    link_url: '#',
+    link_text: 'All Activity',
+    index_range: 21..34,
+    badge_color: 'bg-secondary',
+    badge_badge_text: 'Peter Harz',
+    rating_stars: '★★★★<span class="text-secondary">★</span>',
+    date_text: 'Sep 24'
+  } %}
 
   <!-- Section: Top 10 of the week -->
-  <div class="mb-5">
-    <div class="d-flex justify-content-between align-items-center border-bottom border-secondary-subtle pb-2 mb-3">
-      <h5 class="text-uppercase mb-0 fw-bold fs-6 text-secondary tracking-wider">Top 10 of the Week</h5>
-      <a href="#" class="text-decoration-none text-danger small fw-semibold">
-        View Ranking <i class="bi bi-arrow-right"></i>
-      </a>
-    </div>
-
-    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3 d-flex flex-row flex-nowrap overflow-x-auto pb-3 custom_horizontal-scroll">
-      {% for i in 0..10 %}
-      <div class="col flex-shrink-0">
-        <div class="custom_card-hover card bg-body-tertiary border border-secondary-subtle h-100">
-          <div class="position-relative overflow-hidden">
-            <a href="/movies/{{ movies[i].id }}">
-              <img src="assets/img/posters/{{ movies[i].image_filename }}" class="card-img-top object-fit-cover custom_poster-aspect" alt="Movie Poster">
-            </a>
-            <div class="position-absolute bottom-0 start-0 w-100 p-2 d-flex align-items-center bg-dark bg-opacity-75 text-white backdrop-blur">
-              <span class="rounded-circle bg-danger me-2 custom_avatar-xs"></span>
-              <span class="text-truncate fw-medium fs-7">Top #{{ loop.index }}</span>
-            </div>
-          </div>
-          <div class="card-body p-2 d-flex justify-content-between align-items-center">
-            <div class="text-warning small fs-7">
-              ★★★★★
-            </div>
-            <span class="text-secondary small fs-7">Sep 24</span>
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
+  {% include 'partials/movie_section.html.twig' with {
+    section_title: 'Top 10 of the Week',
+    link_url: '#',
+    link_text: 'View Ranking',
+    index_range: 0..10,
+    badge_color: 'bg-danger',
+    badge_badge_text: 'Top #{{ loop.index }}',
+    rating_stars: '★★★★★',
+    date_text: 'Sep 24'
+  } %}
 
 </div>
 {% endblock %}

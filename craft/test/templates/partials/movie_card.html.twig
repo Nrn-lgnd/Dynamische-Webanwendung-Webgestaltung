@@ -1,0 +1,17 @@
+<div class="custom_card-hover card bg-body-tertiary border border-secondary-subtle h-100">
+  <div class="position-relative overflow-hidden">
+    <a href="{{ movie_url|default('/movies/' ~ (movie.id ?? loop.index0)) }}">
+      <img src="/{{ image_path|default('assets/img/posters/' ~ movie.image_filename) }}" class="card-img-top object-fit-cover custom_poster-aspect" alt="{{ movie.title|default('Movie Poster') }}">
+    </a>
+    <div class="position-absolute bottom-0 start-0 w-100 p-2 d-flex align-items-center bg-dark bg-opacity-75 text-white backdrop-blur">
+      <span class="rounded-circle {{ badge_color|default('bg-secondary') }} me-2 custom_avatar-xs"></span>
+      <span class="text-truncate fw-medium fs-7">{{ badge_text|default('Peter Harz') }}</span>
+    </div>
+  </div>
+  <div class="card-body p-2 d-flex justify-content-between align-items-center">
+    <div class="text-warning small fs-7">
+      {{ rating_stars|default('★★★★<span class="text-secondary">★</span>')|raw }}
+    </div>
+    <span class="text-secondary small fs-7">{{ date_text|default('Sep 24') }}</span>
+  </div>
+</div>

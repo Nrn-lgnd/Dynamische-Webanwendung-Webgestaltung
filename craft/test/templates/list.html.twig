@@ -8,32 +8,9 @@
 <div class="container py-4">
 
   <!-- Movie Spotlight Carousel -->
-  <div id="movieCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
-    <div class="carousel-inner rounded-4 overflow-hidden border border-secondary-subtle shadow-lg">
-      {% for i in 21..24 %}
-        <div class="carousel-item {{ loop.first ? 'active' : '' }}">
-          <div class="ratio ratio-21x9">
-            <img src="assets/img/posters/{{ movies[i].image_filename }}" class="object-fit-cover custom_hero-gradient" alt="{{ movies[i].title }}">
-          </div>
-          <div class="carousel-caption d-none d-md-block text-start start-0 bottom-0 p-4 mb-3 ms-4">
-            <div class="bg-dark bg-opacity-75 rounded-3 p-3 d-inline-block border border-secondary-subtle backdrop-blur">
-              <span class="badge bg-danger mb-2">Featured Film</span>
-              <h3 class="mb-0 text-white fw-bold">{{ movies[i].title }}</h3>
-            </div>
-          </div>
-        </div>
-      {% endfor %}
-    </div>
-
-    <button class="carousel-control-prev" type="button" data-bs-target="#movieCarousel" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Previous</span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#movieCarousel" data-bs-slide="next">
-      <span class="carousel-control-next-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Next</span>
-    </button>
-  </div>
+  {% include 'partials/movie_carousel.html.twig' with {
+    carousel_range: 21..24
+  } %}
 
   <!-- Main Movie Library -->
   <div class="d-flex justify-content-between align-items-center border-bottom border-secondary-subtle pb-3 mb-4">
@@ -44,14 +21,14 @@
   <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-5 g-4">
     {% for movie in movies %}
       <div class="col">
-        <div class="card bg-body-tertiary border-secondary-subtle h-100 shadow-sm custom_card-hover">
-          <a href="/movies/{{ loop.index0 }}" class="text-decoration-none">
-            <img src="assets/img/posters/{{ movie.image_filename }}" class="card-img-top object-fit-cover custom_poster-aspect" alt="{{ movie.title }}">
-            <div class="card-body p-3">
-              <h6 class="card-title text-body fw-bold text-truncate mb-0">{{ movie.title }}</h6>
-            </div>
-          </a>
-        </div>
+        {% include 'partials/movie_card.html.twig' with {
+          movie_url: '/movies/' ~ loop.index,
+          image_path: 'assets/img/posters/' ~ movie.image_filename,
+          badge_color: 'bg-primary',
+          badge_text: movie.title,
+          rating_stars: '',
+          date_text: ''
+        } %}
       </div>
     {% endfor %}
   </div>

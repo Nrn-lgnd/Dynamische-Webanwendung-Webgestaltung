@@ -12,87 +12,24 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
-    <link href="assets/css/style.css" rel="stylesheet" />
+    <link href="/assets/css/style.css" rel="stylesheet" />
   </head>
   <body class="d-flex flex-column min-vh-100 bg-body text-body">
 
-    <!-- Sticky Header with custom Glassmorphism -->
-    <header class="navbar navbar-expand-lg sticky-top custom_glass-header border-bottom border-body-subtle px-3 px-lg-5">
-      <div class="container-fluid">
-        <a class="navbar-brand fw-bold text-uppercase tracking-wider fs-4 d-flex align-items-center gap-2" href="/home">
-          <i class="bi bi-film text-danger"></i> Filmstagram
-        </a>
-
-        <button
-          class="navbar-toggler border-0 shadow-none"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-          aria-controls="navbarNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse mt-3 mt-lg-0" id="navbarNav">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="/home">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/movies">Movies</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">Watchlist</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/social">Explore</a>
-            </li>
-          </ul>
-
-          <form class="d-flex gap-2" role="search">
-            <div class="input-group">
-              <span class="input-group-text bg-body-tertiary border-secondary-subtle">
-                <i class="bi bi-search"></i>
-              </span>
-              <input
-                class="form-control bg-body-tertiary border-secondary-subtle"
-                type="search"
-                placeholder="Search movies, lists..."
-                aria-label="Search"
-              />
-            </div>
-            <button class="btn btn-outline-danger px-3" type="submit">Search</button>
-          </form>
-        </div>
-      </div>
-    </header>
+    {% include 'partials/header.html.twig' %}
 
     <main class="flex-grow-1">
       {% block content %}
       {% endblock %}
     </main>
 
-    <footer class="mt-auto py-4 border-top border-secondary-subtle bg-body-tertiary">
-      <div class="container text-center">
-        <div class="mb-3">
-          <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill px-4 text-uppercase fw-medium">
-            Impressum &amp; Haftungsausschluss
-          </a>
-        </div>
-        <div class="text-secondary small">
-          &copy; 2026 Filmstagram. All rights reserved.
-        </div>
-      </div>
-    </footer>
+    {% include 'partials/footer.html.twig' %}
 
     <!-- Bootstrap Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Global Interactive Functionality Script -->
     <script>
-      // 1. Toggle Watch / Watchlist Actions on Movie Focus Page
       function toggleAction(action) {
           if (action === 'review') {
               const offElem = document.getElementById('review-off');
@@ -111,7 +48,6 @@
           }
       }
 
-      // 2. TikTok / Reel Style Like Toggle with Live Counter
       function toggleTikTokLike(elementId) {
           const iconElem = document.getElementById(elementId + '-icon');
           const countElem = document.getElementById(elementId + '-count');
@@ -133,7 +69,6 @@
           }
       }
 
-      // 3. Interactive Star Rating Hover and Click Logic
       document.addEventListener('DOMContentLoaded', () => {
           const ratingContainer = document.getElementById('interactive-rating');
           if (ratingContainer) {
@@ -141,14 +76,8 @@
               let selectedRating = 0;
 
               stars.forEach((star, index) => {
-                  star.addEventListener('mouseenter', () => {
-                      highlightStars(index + 1);
-                  });
-
-                  star.addEventListener('mouseleave', () => {
-                      highlightStars(selectedRating);
-                  });
-
+                  star.addEventListener('mouseenter', () => highlightStars(index + 1));
+                  star.addEventListener('mouseleave', () => highlightStars(selectedRating));
                   star.addEventListener('click', () => {
                       selectedRating = index + 1;
                       highlightStars(selectedRating);

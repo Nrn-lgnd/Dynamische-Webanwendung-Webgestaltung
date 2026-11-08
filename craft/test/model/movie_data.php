@@ -19,4 +19,12 @@ if (file_exists($jsonFilePath)) {
 } else {
     echo "Error: File 'movies.json' not found.";
 }
-?>
+
+
+$sql = "SELECT p.*, u.username, u.user_realname, u.user_image,
+GROUP_CONCAT(t.name) AS tags
+FROM post p
+JOIN user u ON p.fk_user = u.id
+LEFT JOIN post_tag pt ON p.id = pt.fk_post
+LEFT JOIN tag t ON pt.fk_tag = t.id
+

@@ -1,0 +1,32 @@
+{% extends "base.html.twig" %}
+
+{% block title %}
+  Home - Filmstagram
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+{# Loop through every block the editor added, in the exact order they arranged them #}
+{% for block in entry.pageBuilder.all() %}
+
+  {% switch block.type.handle %}
+
+    {% case "heroBanner" %}
+      {# If this block is a Hero Banner, render the hero template #}
+      {% include "_components/heroBanner.twig" with { block: block } only %}
+
+    {% case "buttonGrid" %}
+      {# If this block is your Button Grid, render the button grid template #}
+      {% include "_components/buttonGrid.twig" with { block: block } only %}
+
+    {% case "sideScroll" %}
+      {% include "_components/movieScroll.twig" with { block:block } only %}
+    {% default %}
+      {# Fallback just in case a block type has no template yet #}
+  {% endswitch %}
+
+{% endfor %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  bdf689ba-09eb-497c-8ea7-596f00acbee0:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-11-05T09:37:56+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: b92f4750-3e4e-4790-8fcc-7b5758697acb
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-05T09:39:22+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 345cc94b-8e1c-4eed-b62c-1e6ae461a9e3 # Side Scroll
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 15cd8d4c-bbce-40de-b52e-f15b0f0d2775
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 4c66e34c-ceef-4cdb-9c38-1989f297a1a4
+        userCondition: null
+    thumbFieldKey: null
+handle: sideScroll
+hasTitleField: true
+icon: null
+name: 'Side Scroll'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

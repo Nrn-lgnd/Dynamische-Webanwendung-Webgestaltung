@@ -13,7 +13,7 @@
       <div class="col-12">
         <div class="ratio ratio-21x9 rounded-4 overflow-hidden border border-secondary-subtle shadow-sm">
           {% if movie.banner_filename is defined and movie.banner_filename %}
-            <img src="assets/images/{{ movie.banner_filename }}" class="w-100 object-fit-cover" alt="{{ movie.title }} Banner">
+            <img src="/assets/images/{{ movie.banner_filename }}" class="w-100 object-fit-cover" alt="{{ movie.title }} Banner">
           {% else %}
             <img src="/assets/img/posters/{{ movie.image_filename }}" class="w-100 object-fit-cover custom_hero-gradient" alt="{{ movie.title }} Banner">
           {% endif %}
@@ -23,7 +23,7 @@
 
     <div class="row g-4">
 
-      <!-- Poster & Quick Rating Info -->
+      <!-- Poster & Quick Rating Info (Desktop) -->
       <div class="col-md-3 col-lg-2 d-none d-md-block">
         <img src="/assets/img/posters/{{ movie.image_filename }}" class="img-fluid rounded-3 border border-secondary-subtle shadow-sm w-100 mb-3 custom_poster-aspect object-fit-cover" alt="{{ movie.title }} Poster">
 
@@ -69,7 +69,7 @@
               </div>
             {% endif %}
           </div>
-          <img src="assets/images/{{ movie.image_filename }}" class="rounded-3 border border-secondary-subtle shadow-sm flex-shrink-0 w-25 object-fit-cover custom_poster-aspect" alt="{{ movie.title }} Mobile Poster">
+          <img src="/assets/img/posters/{{ movie.image_filename }}" class="rounded-3 border border-secondary-subtle shadow-sm flex-shrink-0 w-25 object-fit-cover custom_poster-aspect" alt="{{ movie.title }} Mobile Poster">
         </div>
 
         <!-- Desktop Header View -->
@@ -105,51 +105,7 @@
 
       <!-- Action Box Panel -->
       <div class="col-12 col-md-4 col-lg-3">
-        <div class="card bg-body-tertiary border-secondary-subtle shadow-sm">
-          <div class="card-body border-bottom border-secondary-subtle d-flex justify-content-around text-center py-3 user-select-none">
-            <div class="w-50 custom_cursor-pointer" onclick="toggleAction('review')">
-              <div id="review-off" class="text-secondary opacity-75">
-                <div class="fs-2 lh-1"><i class="bi bi-eye"></i></div>
-                <div class="small mt-1 fw-semibold">Watch</div>
-              </div>
-              <div id="review-on" class="d-none text-warning">
-                <div class="fs-2 lh-1"><i class="bi bi-eye-fill"></i></div>
-                <div class="small mt-1 fw-semibold">Watched</div>
-              </div>
-            </div>
-
-            <div class="w-50 custom_cursor-pointer" onclick="toggleAction('watchlist')">
-              <div id="watchlist-off" class="text-secondary opacity-75">
-                <div class="fs-2 lh-1"><i class="bi bi-bookmark"></i></div>
-                <div class="small mt-1 fw-semibold">Watchlist</div>
-              </div>
-              <div id="watchlist-on" class="d-none text-primary">
-                <div class="fs-2 lh-1"><i class="bi bi-bookmark-fill"></i></div>
-                <div class="small lh-sm mt-1 fw-semibold">On Watchlist</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card-body border-bottom border-secondary-subtle text-center py-3">
-            <div class="text-secondary mb-2 small fw-bold text-uppercase">Rate This Film</div>
-            <div id="interactive-rating" class="d-inline-flex justify-content-center fs-2 custom_cursor-pointer text-warning">
-              <span class="star text-secondary opacity-50" data-value="1">★</span>
-              <span class="star text-secondary opacity-50" data-value="2">★</span>
-              <span class="star text-secondary opacity-50" data-value="3">★</span>
-              <span class="star text-secondary opacity-50" data-value="4">★</span>
-              <span class="star text-secondary opacity-50" data-value="5">★</span>
-            </div>
-          </div>
-
-          <div class="list-group list-group-flush text-center small fw-semibold">
-            <a href="#" class="list-group-item list-group-item-action bg-transparent py-3 text-body-secondary border-secondary-subtle">
-              <i class="bi bi-pencil-square me-2"></i>Review or log...
-            </a>
-            <a href="#" class="list-group-item list-group-item-action bg-transparent py-3 text-body-secondary border-none">
-              <i class="bi bi-plus-circle me-2"></i>Add to lists...
-            </a>
-          </div>
-        </div>
+        {% include 'partials/movie_actions.html.twig' %}
       </div>
 
     </div>
@@ -159,18 +115,62 @@
 </div>
 
 <!-- Community Reviews Section -->
-<div class="container mb-5">
-  <h4 class="fw-bold mb-3 border-bottom border-secondary-subtle pb-2">Community Reviews</h4>
-  <div class="card bg-body-tertiary border-secondary-subtle mb-3">
-    <div class="card-body">
-      <div class="d-flex align-items-center mb-2">
-        <div class="rounded-circle bg-danger me-2 custom_avatar-xs"></div>
-        <span class="fw-bold text-white me-2">FilmFanatic</span>
-        <span class="text-warning small">★★★★★</span>
-      </div>
-      <p class="fw-bold mb-1">OMG BEST FILM EVER!</p>
-      <p class="text-body-secondary mb-0">This movie completely surpassed expectations. Brilliant direction and standard-setting execution. 10/10</p>
-    </div>
-  </div>
+{% include 'partials/community_reviews.html.twig' %}
+
+<!-- Reels Section (Starts below the rest of the page) -->
+{% if posts is not empty %}
+<div class="vh-100 overflow-y-scroll d-flex flex-column align-items-center custom_reel-scroll-container">
+    {% for post in posts %}
+        {% include 'partials/reel_slide.html.twig' with { post: post } %}
+    {% endfor %}
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const scrollContainer = document.querySelector('.custom_reel-scroll-container');
+    const slides = document.querySelectorAll('.custom_reel-slide');
+
+    if (!scrollContainer) return;
+
+    slides.forEach(slide => {
+        const video = slide.querySelector('video');
+        const playIcon = slide.querySelector('.custom_play-icon');
+
+        if (!video) return;
+
+        video.addEventListener('play', () => playIcon?.classList.add('d-none'));
+        video.addEventListener('pause', () => playIcon?.classList.remove('d-none'));
+
+        const reelCard = slide.querySelector('.custom_reel-card');
+        if (reelCard) {
+            reelCard.addEventListener('click', (e) => {
+                if (e.target.closest('a, button, [onclick], [data-bs-toggle]')) return;
+
+                if (video.paused) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            });
+        }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            const video = entry.target.querySelector('video');
+            if (!video) return;
+
+            if (entry.isIntersecting) {
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+                video.currentTime = 0;
+            }
+        });
+    }, { root: scrollContainer, threshold: 0.6 });
+
+    slides.forEach(slide => observer.observe(slide));
+});
+</script>
+{% endif %}
 {% endblock %}

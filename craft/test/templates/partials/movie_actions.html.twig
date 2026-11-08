@@ -1,0 +1,45 @@
+<div class="card bg-body-tertiary border-secondary-subtle shadow-sm">
+  <div class="card-body border-bottom border-secondary-subtle d-flex justify-content-around text-center py-3 user-select-none">
+    <div class="w-50 custom_cursor-pointer" onclick="toggleAction('review')">
+      <div id="review-off" class="text-secondary opacity-75">
+        <div class="fs-2 lh-1"><i class="bi bi-eye"></i></div>
+        <div class="small mt-1 fw-semibold">Watch</div>
+      </div>
+      <div id="review-on" class="d-none text-warning">
+        <div class="fs-2 lh-1"><i class="bi bi-eye-fill"></i></div>
+        <div class="small mt-1 fw-semibold">Watched</div>
+      </div>
+    </div>
+
+    <div class="w-50 custom_cursor-pointer" onclick="toggleAction('watchlist')">
+      <div id="watchlist-off" class="text-secondary opacity-75">
+        <div class="fs-2 lh-1"><i class="bi bi-bookmark"></i></div>
+        <div class="small mt-1 fw-semibold">Watchlist</div>
+      </div>
+      <div id="watchlist-on" class="d-none text-primary">
+        <div class="fs-2 lh-1"><i class="bi bi-bookmark-fill"></i></div>
+        <div class="small lh-sm mt-1 fw-semibold">On Watchlist</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body border-bottom border-secondary-subtle text-center py-3">
+    <div class="text-secondary mb-2 small fw-bold text-uppercase">Rate This Film</div>
+    <div id="interactive-rating" class="d-inline-flex justify-content-center fs-2 custom_cursor-pointer text-warning">
+      <span class="star text-secondary opacity-50" data-value="1">★</span>
+      <span class="star text-secondary opacity-50" data-value="2">★</span>
+      <span class="star text-secondary opacity-50" data-value="3">★</span>
+      <span class="star text-secondary opacity-50" data-value="4">★</span>
+      <span class="star text-secondary opacity-50" data-value="5">★</span>
+    </div>
+  </div>
+
+  <div class="list-group list-group-flush text-center small fw-semibold">
+    <a href="#" class="list-group-item list-group-item-action bg-transparent py-3 text-body-secondary border-secondary-subtle">
+      <i class="bi bi-pencil-square me-2"></i>Review or log...
+    </a>
+    <a href="#" class="list-group-item list-group-item-action bg-transparent py-3 text-body-secondary border-none">
+      <i class="bi bi-plus-circle me-2"></i>Add to lists...
+    </a>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+{# Handle image URL depending on whether an Asset object or string path was passed #}
+{% set image_src = block.heroImage.one() %}
+{% set final_image_src = (image_src and image_src.url) ? image_src.url : siteUrl ~ 'assets/img/morbius.jpg' %}
+
+<div class="position-relative rounded-4 overflow-hidden mb-5 border border-secondary-subtle shadow-lg">
+  <div class="ratio ratio-21x9">
+    <img src="{{ final_image_src }}" class="object-fit-cover custom_hero-gradient" alt="{{ image_alt|default('Featured Film Banner') }}" />
+  </div>
+  <div class="position-absolute bottom-0 start-0 w-100 p-4 p-md-5 d-flex flex-column align-items-start justify-content-end custom_hero-overlay">
+    <h1 class="display-4 fw-black text-white text-shadow-sm mb-2">
+      {{ block.title|default('Dive Right In!') }}
+    </h1>
+    <p class="lead text-light mb-4 col-12 col-md-8 col-lg-6">
+      {{ block.heroDescription|default('Explore opinions from true film lovers. Share your personal takes via short reels and connect with real fans. No critics—just enjoyers!') }}
+    </p>
+
+    {% if show_buttons|default(true) %}
+      <div class="d-flex flex-wrap gap-3">
+        {% set p_link = primary_btn_link.url is defined ? primary_btn_link.url : primary_btn_link|default('/test') %}
+        <a href="{{ p_link }}" class="btn btn-danger btn-lg px-4 gap-2 fw-semibold d-inline-flex align-items-center">
+          <i class="{{ primary_btn_icon|default('bi bi-compass') }}"></i> {{ primary_btn_text|default('Find your Film-DNA') }}
+        </a>
+
+        {% set s_link = secondary_btn_link.url is defined ? secondary_btn_link.url : secondary_btn_link|default('/social') %}
+        <a href="{{ s_link }}" class="btn btn-outline-light btn-lg px-4 gap-2 fw-semibold d-inline-flex align-items-center">
+          <i class="{{ secondary_btn_icon|default('bi bi-play-circle') }}"></i> {{ secondary_btn_text|default('Explore the Feed') }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>

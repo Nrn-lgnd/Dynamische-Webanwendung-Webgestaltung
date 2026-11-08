@@ -1,0 +1,105 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  b5556b51-65d7-40de-97bf-f842ac37b0d8:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-11-04T19:20:46+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 5f75d273-4e93-404e-abb3-675f481d2670
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-04T19:22:06+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b74b46ea-f91a-4feb-a726-419cbd21ecc7 # Button Icon
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8d72990d-96a9-4510-90eb-437e05e384c0
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-04T19:22:06+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8838caaa-ed4b-416f-a11f-458f34b01fd5 # Button Link
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5f8f29b2-e7f9-4c19-8e97-eb9eb3671335
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-04T19:22:06+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2c1c7bc2-377b-405c-8b90-b103eb89bcc0 # Button Text
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 82646d51-1668-4d00-a6f8-d58b10b24ae1
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 53e41310-3192-4871-a51b-8fa5a793a069
+        userCondition: null
+    thumbFieldKey: null
+handle: dashboardButton
+hasTitleField: true
+icon: null
+name: 'Dashboard Button'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

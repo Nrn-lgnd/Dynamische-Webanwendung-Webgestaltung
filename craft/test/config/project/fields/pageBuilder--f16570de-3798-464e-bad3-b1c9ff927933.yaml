@@ -1,0 +1,45 @@
+columnSuffix: null
+handle: pageBuilder
+instructions: null
+name: 'Page Builder'
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 8092254f-dad3-4bbe-89b6-56b883d19bba # Hero Banner
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 8e20d1ba-59b9-421f-b402-59031f20c399 # Button Grid
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 2cb261e6-b905-4031-ab05-93789acd5b24 # Side Scroll
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: 50
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: cards
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
